@@ -146,60 +146,61 @@ items.forEach((p,i)=>{
  box.appendChild(b);
 });
 
+ async function createOrder(){
+  const uid = document.getElementById('uid').value.trim();
 
-async function createOrder(){
-    const uid=document.getElementById('uid').value.trim();
-    const nick=document.getElementById('nick').value.trim();
+  if(!/^[0-9]{8,12}$/.test(uid)){
+    alert('Masukkan UID yang sah (8 hingga 12 digit).');
+    return;
+  }
 
-    if(!/^[0-9]{8,12}$/.test(uid)){
-        alert('Masukkan UID yang sah (8 hingga 12 digit).');
-        return;
+  if(selected < 0){
+    alert('Sila pilih pakej dahulu.');
+    return;
+  }
+
+  const p = items[selected];
+  const packageId = String(p.name.match(/[0-9]+/)?.[0] || '');
+
+  if(!packageId){
+    alert('Pakej tidak dapat dikenal pasti.');
+    return;
+  }
+
+  try{
+    alert('Sedang menyediakan pembayaran ToyyibPay...');
+
+    const response = await fetch(
+      'https://zahs-store-api.zahssolo.workers.dev/create-bill',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          uid: uid,
+          packageId: packageId
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if(!response.ok || !result.success){
+      alert(result.message || 'Gagal menyediakan pembayaran.');
+      return;
     }
 
-    if(selected<0){
-        alert('Sila pilih pakej dahulu.');
-        return;
+    if(result.paymentUrl){
+      window.location.href = result.paymentUrl;
+    }else{
+      alert('Link pembayaran tidak diterima.');
     }
 
-    const p=items[selected];
-    const packageId=String(p.name.match(/[0-9]+/)?.[0] || '');
-
-    if(!packageId){
-        alert('Pakej tidak dapat dikenal pasti.');
-        return;
-    }
-
-    try{
-        alert('Sedang menyediakan pembayaran ToyyibPay...');
-
-        const response=await fetch('https://zahs-store-api.zahssolo.workers.dev/create-bill',{
-            method:'POST',
-            headers:{
-                'Content-Type':'application/json'
-            },
-            body:JSON.stringify({
-                uid:uid,
-                packageId:packageId
-            })
-        });
-
-        const data=await response.json();
-
-        if(!response.ok || !data.success){
-            throw new Error(data.message || 'Gagal membuat bil.');
-        }
-
-        if(!data.paymentUrl){
-            throw new Error('Pautan pembayaran tidak diterima.');
-        }
-
-        window.location.href=data.paymentUrl;
-
-    }catch(error){
-        alert('Pembayaran gagal dibuat: '+error.message);
-    }
+  }catch(error){
+    alert('Sambungan pembayaran gagal. Sila cuba lagi.');
+  }
 }
-
 
 function copyReference(){
  if(!currentReference)return;
