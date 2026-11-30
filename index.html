@@ -62,8 +62,27 @@ footer{text-align:center;padding:30px;color:#8d805f;font-size:13px}
  <label for="uid">Player ID (UID)</label>
  <input id="uid" inputmode="numeric" maxlength="12" placeholder="Masukkan UID Free Fire">
 
- <label for="nick">Nickname (optional)</label>
- <input id="nick" maxlength="30" placeholder="Nama dalam game">
+<label for="email">Email</label>
+<input id="email" type="email" placeholder="Masukkan email anda">
+
+<label for="nick">Nickname (optional)</label>
+<input id="nick" maxlength="30" placeholder="Nama dalam game">
+
+<label>Kaedah pembayaran</label>
+<div class="packages" id="paymentMethods">
+  <button class="pack selected" type="button" onclick="selectPayment('DuitNow QR',this)">
+    <strong>DuitNow QR</strong>
+  </button>
+  <button class="pack" type="button" onclick="selectPayment('Touch n Go eWallet',this)">
+    <strong>Touch 'n Go eWallet</strong>
+  </button>
+  <button class="pack" type="button" onclick="selectPayment('ShopeePay / SPayLater',this)">
+    <strong>ShopeePay / SPayLater</strong>
+  </button>
+  <button class="pack" type="button" onclick="selectPayment('Online Banking FPX',this)">
+    <strong>Online Banking (FPX)</strong>
+  </button>
+</div>
 
  <label>Pilih pakej</label>
  <div class="packages" id="packages"></div>
@@ -129,6 +148,14 @@ const items=[
 
 let selected=-1;
 let currentReference='';
+let selectedPayment='DuitNow QR';
+
+function selectPayment(method,button){
+  selectedPayment=method;
+  document.querySelectorAll('#paymentMethods .pack')
+    .forEach(x=>x.classList.remove('selected'));
+  button.classList.add('selected');
+}
 
 const box=document.getElementById('packages');
 
@@ -148,6 +175,7 @@ items.forEach((p,i)=>{
 
  async function createOrder(){
   const uid = document.getElementById('uid').value.trim();
+  const email = document.getElementById('email').value.trim();
 
   if(!/^[0-9]{8,12}$/.test(uid)){
     alert('Masukkan UID yang sah (8 hingga 12 digit).');
@@ -156,6 +184,11 @@ items.forEach((p,i)=>{
 
   if(selected < 0){
     alert('Sila pilih pakej dahulu.');
+    return;
+  }
+
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    alert('Masukkan email yang sah.');
     return;
   }
 
@@ -168,7 +201,7 @@ items.forEach((p,i)=>{
   }
 
   try{
-    alert('Sedang menyediakan pembayaran ToyyibPay...');
+    alert('Sedang menyediakan pembayaran...');
 
     const response = await fetch(
       'https://zahs-store-api.zahssolo.workers.dev/create-bill',
@@ -179,7 +212,9 @@ items.forEach((p,i)=>{
         },
         body: JSON.stringify({
           uid: uid,
-          packageId: packageId
+          packageId: packageId,
+          email: email,
+          paymentMethod: selectedPayment
         })
       }
     );
