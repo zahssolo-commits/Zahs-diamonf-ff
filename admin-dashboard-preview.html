@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAHS STORE | Admin Dashboard Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#eee;font:15px Arial,sans-serif}
+header{padding:22px;border-bottom:1px solid #806326;background:#111}main{max-width:1100px;margin:auto;padding:20px}
+h1,h2{color:#e9c568;margin:0 0 10px}.muted{color:#aaa;font-size:13px;line-height:1.5}
+.notice{padding:13px;border:1px solid #a67c25;background:#241d10;border-radius:10px;margin:16px 0;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.card,.panel{background:#121212;border:1px solid #5c4820;border-radius:12px;padding:16px}
+.num{font-size:26px;color:#e9c568;font-weight:bold;margin-top:8px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}input,select,button{padding:11px;border-radius:8px;border:1px solid #6e5727;background:#090909;color:#eee}
+button{cursor:pointer;background:#d8b451;color:#111;font-weight:bold;border:0}button.reject{background:#4a2424;color:#fff}button:disabled{opacity:.4;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px;border-bottom:1px solid #333;vertical-align:top}th{color:#e9c568}
+.tablewrap{overflow:auto}.tag{padding:5px 8px;border-radius:20px;background:#333;font-size:12px}.pending{color:#f2ca69}.approved{color:#7bd89a}.rejected{color:#ff9292}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{padding:8px 10px;font-size:12px}
+footer{margin:22px 0;color:#888;font-size:12px}
+@media(max-width:600px){main{padding:12px}header{padding:16px}}
+</style></head>
+<body>
+<header><h1>✦ ZAHS STORE</h1><div class="muted">ADMIN DASHBOARD · PREVIEW</div></header>
+<main>
+<div class="notice"><b>MODE PREVIEW — BUKAN SISTEM LIVE</b><br>Senarai ini menggunakan data contoh di dalam browser sahaja. Tindakan Lulus/Ditolak tidak mengubah pesanan sebenar, tidak menghantar top-up dan tidak menyimpan rekod ke server. Jangan gunakan paparan ini untuk mengesahkan pembayaran pelanggan sebenar.</div>
+<section class="stats">
+<div class="card"><div class="muted">Jumlah contoh pesanan</div><div class="num" id="total">3</div></div>
+<div class="card"><div class="muted">Menunggu semakan</div><div class="num pending" id="pending">2</div></div>
+<div class="card"><div class="muted">Diluluskan (demo)</div><div class="num approved" id="approved">1</div></div>
+<div class="card"><div class="muted">Ditolak (demo)</div><div class="num rejected" id="rejected">0</div></div>
+</section>
+<section class="panel">
+<h2>Pesanan pelanggan</h2>
+<div class="controls">
+<input id="search" placeholder="Cari nombor pesanan / UID" oninput="render()">
+<select id="filter" onchange="render()"><option value="ALL">Semua status</option><option value="PENDING">Menunggu semakan</option><option value="APPROVED">Diluluskan (demo)</option><option value="REJECTED">Ditolak (demo)</option></select>
+</div>
+<div class="tablewrap"><table><thead><tr><th>No. Pesanan</th><th>UID / Pakej</th><th>Jumlah</th><th>Bukti bayaran</th><th>Status</th><th>Tindakan demo</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel" style="margin-top:16px">
+<h2>Prosedur semakan admin</h2>
+<ol class="muted">
+<li>Terima butiran pesanan dan resit melalui saluran yang ditetapkan.</li>
+<li>Semak transaksi sebenar dalam aplikasi TNG Merchant: amaun, masa, rujukan dan status berjaya.</li>
+<li>Pastikan transaksi belum digunakan untuk pesanan lain.</li>
+<li>Hanya selepas pengesahan sebenar, rekodkan pembayaran sebagai diluluskan.</li>
+<li>Proses top-up sekali sahaja dan simpan nombor rujukan transaksi.</li>
+</ol>
+<p class="muted">Screenshot pelanggan sahaja bukan bukti pembayaran yang mencukupi. Sambungan produksi memerlukan login admin yang selamat, API backend, storan resit persendirian dan rekod audit.</p>
+</section>
+<footer>ZAHS STORE · Draf pembangunan dalaman. Tiada sambungan kepada TNG, APIFire atau sistem pesanan sebenar.</footer>
+</main>
+<script>
+const orders=[
+{id:'ZAHS-12004561',uid:'123456789',pack:'310 Diamonds',amount:'RM 9.00',receipt:'Contoh sahaja',status:'PENDING'},
+{id:'ZAHS-12004562',uid:'987654321',pack:'1,060 Diamonds',amount:'RM 30.00',receipt:'Contoh sahaja',status:'PENDING'},
+{id:'ZAHS-12004563',uid:'456789123',pack:'100 Diamonds',amount:'RM 3.00',receipt:'Contoh sahaja',status:'APPROVED'}
+];
+function act(id,status){const x=orders.find(o=>o.id===id);if(!x||x.status!=='PENDING')return;x.status=status;render()}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;
+ const list=orders.filter(o=>(f==='ALL'||o.status===f)&&(o.id.toLowerCase().includes(q)||o.uid.includes(q)));
+ document.getElementById('rows').innerHTML=list.map(o=>'<tr><td>'+o.id+'</td><td>'+o.uid+'<br><span class="muted">'+o.pack+'</span></td><td>'+o.amount+'</td><td>'+o.receipt+'<br><span class="muted">Tiada fail sebenar</span></td><td><span class="tag '+o.status.toLowerCase()+'">'+({PENDING:'MENUNGGU',APPROVED:'LULUS (DEMO)',REJECTED:'DITOLAK (DEMO)'}[o.status])+'</span></td><td><div class="actions"><button class="smallbtn" '+(o.status!=='PENDING'?'disabled':'')+' onclick="act(\''+o.id+'\',\'APPROVED\')">Lulus demo</button><button class="smallbtn reject" '+(o.status!=='PENDING'?'disabled':'')+' onclick="act(\''+o.id+'\',\'REJECTED\')">Tolak demo</button></div></td></tr>').join('')||'<tr><td colspan="6">Tiada pesanan dijumpai.</td></tr>';
+ document.getElementById('total').textContent=orders.length;
+ document.getElementById('pending').textContent=orders.filter(o=>o.status==='PENDING').length;
+ document.getElementById('approved').textContent=orders.filter(o=>o.status==='APPROVED').length;
+ document.getElementById('rejected').textContent=orders.filter(o=>o.status==='REJECTED').length;
+}
+render();
+</script></body></html>
