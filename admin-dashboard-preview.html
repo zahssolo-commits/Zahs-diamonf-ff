@@ -16,6 +16,7 @@ button{cursor:pointer;background:#d8b451;color:#111;font-weight:bold;border:0}bu
 table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:12px;border-bottom:1px solid #333;vertical-align:top}th{color:#e9c568}
 .tablewrap{overflow:auto}.tag{padding:5px 8px;border-radius:20px;background:#333;font-size:12px}.pending{color:#f2ca69}.approved{color:#7bd89a}.rejected{color:#ff9292}
 .actions{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{padding:8px 10px;font-size:12px}
+.details{margin-top:10px;padding:12px;border:1px solid #5c4820;border-radius:9px;background:#0b0b0b;line-height:1.7}.details b{color:#e9c568}.detailgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.detailitem{overflow-wrap:anywhere}
 #message{margin:12px 0;white-space:pre-wrap}.hidden{display:none}
 @media(max-width:600px){main{padding:12px}header{padding:16px}}
 </style></head>
@@ -46,6 +47,7 @@ table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;
 <button id="refresh">Muat semula</button>
 </div>
 <div class="tablewrap"><table><thead><tr><th>Reference</th><th>UID / Pakej</th><th>Jumlah</th><th>Email</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="detailPanel" class="details hidden" aria-live="polite"></div>
 </section>
 </section>
 <footer class="muted">ZAHS STORE · Branch ujian sahaja. Semak transaksi sebenar dalam TNG Merchant sebelum meluluskan sebarang pembayaran. Screenshot resit sahaja bukan bukti pembayaran.</footer>
@@ -98,6 +100,14 @@ async function loadOrders(){
   if(String(error.message).includes("Unauthorized")) disconnect();
  }
 }
+function showDetails(reference){
+ const o=orders.find(item=>item.reference===reference);
+ if(!o)return;
+ const fields=[["Reference",o.reference],["UID",o.uid],["Email",o.email],["Pakej",o.packageName||o.packageId],["Jumlah",money(o.amount)],["Kaedah bayaran",o.paymentMethod],["Status bayaran",statusLabel(o.paymentStatus)],["Status top-up",o.topupStatus],["Dicipta",o.createdAt],["Diluluskan pada",o.approvedAt],["Ditolak pada",o.rejectedAt]];
+ el("detailPanel").innerHTML="<b>Butiran pesanan</b><div class='detailgrid'>"+fields.map(([label,value])=>"<div class='detailitem'><b>"+escapeHtml(label)+":</b> "+escapeHtml(value||"—")+"</div>").join("")+"</div><p class='muted'>Semakan pembayaran sebenar mesti dibuat dalam TNG Merchant. Dashboard ujian ini tidak mengesahkan transaksi dan tidak menjalankan top-up.</p>";
+ el("detailPanel").classList.remove("hidden");
+ el("detailPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
 function render(){
  const query=el("search").value.trim().toLowerCase();
  const filter=el("filter").value;
@@ -117,7 +127,7 @@ function render(){
    "<td>"+money(o.amount)+"</td>"+
    "<td>"+escapeHtml(o.email||"—")+"</td>"+
    "<td><span class='tag "+cls+"'>"+escapeHtml(statusLabel(status))+"</span><br><span class='muted'>Top-up: "+escapeHtml(o.topupStatus||"—")+"</span></td>"+
-   "<td><div class='actions'><button class='smallbtn' data-action='approve' data-ref='"+escapeHtml(o.reference)+"' "+(!canAct?"disabled":"")+">Lulus ujian</button>"+
+   "<td><div class='actions'><button class='smallbtn' data-action='details' data-ref='"+escapeHtml(o.reference)+"'>Butiran</button><button class='smallbtn' data-action='approve' data-ref='"+escapeHtml(o.reference)+"' "+(!canAct?"disabled":"")+">Lulus ujian</button>"+
    "<button class='smallbtn reject' data-action='reject' data-ref='"+escapeHtml(o.reference)+"' "+(!canAct?"disabled":"")+">Tolak</button></div></td></tr>";
  }).join("")||"<tr><td colspan='6'>Tiada pesanan dijumpai.</td></tr>";
  el("total").textContent=orders.length;
@@ -162,6 +172,6 @@ el("search").addEventListener("input",render);
 el("filter").addEventListener("change",render);
 el("rows").addEventListener("click",event=>{
  const button=event.target.closest("button[data-action]");
- if(button&&!button.disabled)act(button.dataset.ref,button.dataset.action);
+ if(button&&!button.disabled){if(button.dataset.action==="details")showDetails(button.dataset.ref);else act(button.dataset.ref,button.dataset.action);}
 });
 </script></body></html>
