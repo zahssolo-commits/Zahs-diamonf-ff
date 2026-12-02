@@ -106,6 +106,19 @@ function showDetails(reference){
  const fields=[["Reference",o.reference],["UID",o.uid],["Email",o.email],["Pakej",o.packageName||o.packageId],["Jumlah",money(o.amount)],["Kaedah bayaran",o.paymentMethod],["Status bayaran",statusLabel(o.paymentStatus)],["Status top-up",o.topupStatus],["Dicipta",o.createdAt],["Diluluskan pada",o.approvedAt],["Ditolak pada",o.rejectedAt],["Resit dimuat naik pada",o.receiptUploadedAt]];
  el("detailPanel").innerHTML="<b>Butiran pesanan</b><div class='detailgrid'>"+fields.map(([label,value])=>"<div class='detailitem'><b>"+escapeHtml(label)+":</b> "+escapeHtml(value||"—")+"</div>").join("")+"</div><p class='muted'>Semakan pembayaran sebenar mesti dibuat dalam TNG Merchant. Dashboard ujian ini tidak mengesahkan transaksi dan tidak menjalankan top-up.</p>";
  el("detailPanel").classList.remove("hidden");
+ el("receiptPanel").classList.add("hidden");
+ if(o.receiptKey){
+  const button=document.createElement("button");
+  button.className="smallbtn";
+  button.textContent="Lihat resit pelanggan";
+  button.addEventListener("click",()=>showReceipt(reference));
+  el("detailPanel").appendChild(button);
+ }else{
+  const note=document.createElement("p");
+  note.className="muted";
+  note.textContent="Resit belum dimuat naik. Kelulusan ujian tidak dibenarkan tanpa resit.";
+  el("detailPanel").appendChild(note);
+ }
  el("detailPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
