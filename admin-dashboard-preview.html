@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZAHS STORE | Admin Dashboard Preview</title>
+<title>ZAHS STORE | Admin TNG TEST</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080808;color:#eee;font:15px Arial,sans-serif}
 header{padding:22px;border-bottom:1px solid #806326;background:#111}main{max-width:1100px;margin:auto;padding:20px}
@@ -13,58 +13,155 @@ h1,h2{color:#e9c568;margin:0 0 10px}.muted{color:#aaa;font-size:13px;line-height
 .num{font-size:26px;color:#e9c568;font-weight:bold;margin-top:8px}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}input,select,button{padding:11px;border-radius:8px;border:1px solid #6e5727;background:#090909;color:#eee}
 button{cursor:pointer;background:#d8b451;color:#111;font-weight:bold;border:0}button.reject{background:#4a2424;color:#fff}button:disabled{opacity:.4;cursor:not-allowed}
-table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px;border-bottom:1px solid #333;vertical-align:top}th{color:#e9c568}
+table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:12px;border-bottom:1px solid #333;vertical-align:top}th{color:#e9c568}
 .tablewrap{overflow:auto}.tag{padding:5px 8px;border-radius:20px;background:#333;font-size:12px}.pending{color:#f2ca69}.approved{color:#7bd89a}.rejected{color:#ff9292}
 .actions{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{padding:8px 10px;font-size:12px}
-footer{margin:22px 0;color:#888;font-size:12px}
+#message{margin:12px 0;white-space:pre-wrap}.hidden{display:none}
 @media(max-width:600px){main{padding:12px}header{padding:16px}}
 </style></head>
 <body>
-<header><h1>✦ ZAHS STORE</h1><div class="muted">ADMIN DASHBOARD · PREVIEW</div></header>
+<header><h1>✦ ZAHS STORE</h1><div class="muted">ADMIN DASHBOARD · TNG TEST</div></header>
 <main>
-<div class="notice"><b>MODE PREVIEW — BUKAN SISTEM LIVE</b><br>Senarai ini menggunakan data contoh di dalam browser sahaja. Tindakan Lulus/Ditolak tidak mengubah pesanan sebenar, tidak menghantar top-up dan tidak menyimpan rekod ke server. Jangan gunakan paparan ini untuk mengesahkan pembayaran pelanggan sebenar.</div>
+<div class="notice"><b>MOD UJIAN SAHAJA — BUKAN PRODUKSI</b><br>Dashboard ini membaca pesanan daripada Worker TEST. Lulus/Tolak hanya mengubah status pesanan ujian. Tiada semakan transaksi automatik TNG, tiada muat naik resit dan tiada top-up Free Fire dijalankan.</div>
+<section class="panel">
+<h2>Akses admin ujian</h2>
+<p class="muted">Masukkan TNG_ADMIN_SECRET yang disimpan sebagai Secret pada Worker TEST. Secret hanya disimpan sementara dalam memori tab ini dan tidak dimasukkan ke dalam fail.</p>
+<div class="controls">
+<input id="secret" type="password" autocomplete="off" placeholder="TNG_ADMIN_SECRET" style="flex:1;min-width:230px">
+<button id="connect">Sambung</button><button id="logout" class="reject" disabled>Log keluar</button>
+</div><div id="message" class="muted" role="status">Belum disambungkan.</div>
+</section>
+<section id="dashboard" class="hidden">
 <section class="stats">
-<div class="card"><div class="muted">Jumlah contoh pesanan</div><div class="num" id="total">3</div></div>
-<div class="card"><div class="muted">Menunggu semakan</div><div class="num pending" id="pending">2</div></div>
-<div class="card"><div class="muted">Diluluskan (demo)</div><div class="num approved" id="approved">1</div></div>
-<div class="card"><div class="muted">Ditolak (demo)</div><div class="num rejected" id="rejected">0</div></div>
+<div class="card"><div class="muted">Jumlah pesanan</div><div class="num" id="total">0</div></div>
+<div class="card"><div class="muted">Menunggu pembayaran</div><div class="num pending" id="pending">0</div></div>
+<div class="card"><div class="muted">Diluluskan (ujian)</div><div class="num approved" id="approved">0</div></div>
+<div class="card"><div class="muted">Ditolak (ujian)</div><div class="num rejected" id="rejected">0</div></div>
 </section>
 <section class="panel">
 <h2>Pesanan pelanggan</h2>
 <div class="controls">
-<input id="search" placeholder="Cari nombor pesanan / UID" oninput="render()">
-<select id="filter" onchange="render()"><option value="ALL">Semua status</option><option value="PENDING">Menunggu semakan</option><option value="APPROVED">Diluluskan (demo)</option><option value="REJECTED">Ditolak (demo)</option></select>
+<input id="search" placeholder="Cari reference / UID">
+<select id="filter"><option value="ALL">Semua status</option><option value="WAITING_PAYMENT">Menunggu pembayaran</option><option value="APPROVED_PENDING_TOPUP">Diluluskan (ujian)</option><option value="REJECTED">Ditolak</option></select>
+<button id="refresh">Muat semula</button>
 </div>
-<div class="tablewrap"><table><thead><tr><th>No. Pesanan</th><th>UID / Pakej</th><th>Jumlah</th><th>Bukti bayaran</th><th>Status</th><th>Tindakan demo</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Reference</th><th>UID / Pakej</th><th>Jumlah</th><th>Email</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
-<section class="panel" style="margin-top:16px">
-<h2>Prosedur semakan admin</h2>
-<ol class="muted">
-<li>Terima butiran pesanan dan resit melalui saluran yang ditetapkan.</li>
-<li>Semak transaksi sebenar dalam aplikasi TNG Merchant: amaun, masa, rujukan dan status berjaya.</li>
-<li>Pastikan transaksi belum digunakan untuk pesanan lain.</li>
-<li>Hanya selepas pengesahan sebenar, rekodkan pembayaran sebagai diluluskan.</li>
-<li>Proses top-up sekali sahaja dan simpan nombor rujukan transaksi.</li>
-</ol>
-<p class="muted">Screenshot pelanggan sahaja bukan bukti pembayaran yang mencukupi. Sambungan produksi memerlukan login admin yang selamat, API backend, storan resit persendirian dan rekod audit.</p>
 </section>
-<footer>ZAHS STORE · Draf pembangunan dalaman. Tiada sambungan kepada TNG, APIFire atau sistem pesanan sebenar.</footer>
+<footer class="muted">ZAHS STORE · Branch ujian sahaja. Semak transaksi sebenar dalam TNG Merchant sebelum meluluskan sebarang pembayaran. Screenshot resit sahaja bukan bukti pembayaran.</footer>
 </main>
 <script>
-const orders=[
-{id:'ZAHS-12004561',uid:'123456789',pack:'310 Diamonds',amount:'RM 9.00',receipt:'Contoh sahaja',status:'PENDING'},
-{id:'ZAHS-12004562',uid:'987654321',pack:'1,060 Diamonds',amount:'RM 30.00',receipt:'Contoh sahaja',status:'PENDING'},
-{id:'ZAHS-12004563',uid:'456789123',pack:'100 Diamonds',amount:'RM 3.00',receipt:'Contoh sahaja',status:'APPROVED'}
-];
-function act(id,status){const x=orders.find(o=>o.id===id);if(!x||x.status!=='PENDING')return;x.status=status;render()}
-function render(){
- const q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;
- const list=orders.filter(o=>(f==='ALL'||o.status===f)&&(o.id.toLowerCase().includes(q)||o.uid.includes(q)));
- document.getElementById('rows').innerHTML=list.map(o=>'<tr><td>'+o.id+'</td><td>'+o.uid+'<br><span class="muted">'+o.pack+'</span></td><td>'+o.amount+'</td><td>'+o.receipt+'<br><span class="muted">Tiada fail sebenar</span></td><td><span class="tag '+o.status.toLowerCase()+'">'+({PENDING:'MENUNGGU',APPROVED:'LULUS (DEMO)',REJECTED:'DITOLAK (DEMO)'}[o.status])+'</span></td><td><div class="actions"><button class="smallbtn" '+(o.status!=='PENDING'?'disabled':'')+' onclick="act(\''+o.id+'\',\'APPROVED\')">Lulus demo</button><button class="smallbtn reject" '+(o.status!=='PENDING'?'disabled':'')+' onclick="act(\''+o.id+'\',\'REJECTED\')">Tolak demo</button></div></td></tr>').join('')||'<tr><td colspan="6">Tiada pesanan dijumpai.</td></tr>';
- document.getElementById('total').textContent=orders.length;
- document.getElementById('pending').textContent=orders.filter(o=>o.status==='PENDING').length;
- document.getElementById('approved').textContent=orders.filter(o=>o.status==='APPROVED').length;
- document.getElementById('rejected').textContent=orders.filter(o=>o.status==='REJECTED').length;
+const API = "https://zahs-store-tng-test.zahssolo.workers.dev";
+let adminSecret = "";
+let orders = [];
+
+function el(id){return document.getElementById(id)}
+function escapeHtml(value){
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-render();
+function money(cents){return "RM " + (Number(cents || 0)/100).toFixed(2)}
+function statusLabel(status){
+ return ({
+  WAITING_PAYMENT:"MENUNGGU PEMBAYARAN",
+  APPROVED_PENDING_TOPUP:"DILULUSKAN (UJIAN)",
+  REJECTED:"DITOLAK",
+  PAID:"DIBAYAR"
+ })[status] || status || "—";
+}
+function setMessage(text,isError=false){
+ el("message").textContent=text;
+ el("message").style.color=isError?"#ff9292":"#aaa";
+}
+async function api(path,options={}){
+ const response=await fetch(API+path,{
+  ...options,
+  headers:{
+   ...(options.headers||{}),
+   Authorization:"Bearer "+adminSecret
+  },
+  cache:"no-store"
+ });
+ let data={};
+ try{data=await response.json()}catch{}
+ if(!response.ok || !data.success) throw new Error(data.message || ("HTTP "+response.status));
+ return data;
+}
+async function loadOrders(){
+ try{
+  setMessage("Memuatkan pesanan daripada Worker TEST…");
+  const data=await api("/tng/admin/orders");
+  orders=Array.isArray(data.orders)?data.orders:[];
+  render();
+  setMessage("Berjaya dimuatkan: "+orders.length+" pesanan. Mod TEST sahaja.");
+ }catch(error){
+  setMessage(error.message || "Gagal memuatkan pesanan.",true);
+  if(String(error.message).includes("Unauthorized")) disconnect();
+ }
+}
+function render(){
+ const query=el("search").value.trim().toLowerCase();
+ const filter=el("filter").value;
+ const filtered=orders.filter(o=>{
+  const status=o.paymentStatus||"";
+  const matchesStatus=filter==="ALL"||status===filter;
+  const matchesQuery=String(o.reference||"").toLowerCase().includes(query)||String(o.uid||"").toLowerCase().includes(query);
+  return matchesStatus&&matchesQuery;
+ });
+ el("rows").innerHTML=filtered.map(o=>{
+  const status=o.paymentStatus||"";
+  const cls=status==="WAITING_PAYMENT"?"pending":status==="REJECTED"?"rejected":"approved";
+  const canAct=status==="WAITING_PAYMENT";
+  return "<tr>"+
+   "<td>"+escapeHtml(o.reference)+"<br><span class='muted'>"+escapeHtml(o.createdAt||"")+"</span></td>"+
+   "<td>"+escapeHtml(o.uid)+"<br><span class='muted'>"+escapeHtml(o.packageName||o.packageId||"")+"</span></td>"+
+   "<td>"+money(o.amount)+"</td>"+
+   "<td>"+escapeHtml(o.email||"—")+"</td>"+
+   "<td><span class='tag "+cls+"'>"+escapeHtml(statusLabel(status))+"</span><br><span class='muted'>Top-up: "+escapeHtml(o.topupStatus||"—")+"</span></td>"+
+   "<td><div class='actions'><button class='smallbtn' data-action='approve' data-ref='"+escapeHtml(o.reference)+"' "+(!canAct?"disabled":"")+">Lulus ujian</button>"+
+   "<button class='smallbtn reject' data-action='reject' data-ref='"+escapeHtml(o.reference)+"' "+(!canAct?"disabled":"")+">Tolak</button></div></td></tr>";
+ }).join("")||"<tr><td colspan='6'>Tiada pesanan dijumpai.</td></tr>";
+ el("total").textContent=orders.length;
+ el("pending").textContent=orders.filter(o=>o.paymentStatus==="WAITING_PAYMENT").length;
+ el("approved").textContent=orders.filter(o=>o.paymentStatus==="APPROVED_PENDING_TOPUP").length;
+ el("rejected").textContent=orders.filter(o=>o.paymentStatus==="REJECTED").length;
+}
+function disconnect(){
+ adminSecret="";
+ el("secret").value="";
+ el("dashboard").classList.add("hidden");
+ el("logout").disabled=true;
+ setMessage("Log keluar. Secret telah dibuang daripada memori tab.");
+}
+async function act(reference,action){
+ const verb=action==="approve"?"meluluskan":"menolak";
+ if(!confirm("Teruskan "+verb+" pesanan "+reference+" dalam MOD UJIAN? Top-up tidak akan dijalankan."))return;
+ try{
+  const data=await api("/tng/admin/"+action,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({reference})
+  });
+  setMessage(data.message||"Status berjaya dikemas kini.");
+  await loadOrders();
+ }catch(error){setMessage(error.message||"Tindakan gagal.",true)}
+}
+el("connect").addEventListener("click",async()=>{
+ adminSecret=el("secret").value.trim();
+ if(!adminSecret){setMessage("Masukkan TNG_ADMIN_SECRET dahulu.",true);return}
+ try{
+  const health=await fetch(API+"/health",{cache:"no-store"}).then(r=>r.json());
+  if(!health.success)throw new Error("Worker TEST tidak tersedia.");
+  el("dashboard").classList.remove("hidden");
+  el("logout").disabled=false;
+  await loadOrders();
+ }catch(error){setMessage(error.message||"Sambungan gagal.",true);adminSecret=""}
+});
+el("logout").addEventListener("click",disconnect);
+el("refresh").addEventListener("click",loadOrders);
+el("search").addEventListener("input",render);
+el("filter").addEventListener("change",render);
+el("rows").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-action]");
+ if(button&&!button.disabled)act(button.dataset.ref,button.dataset.action);
+});
 </script></body></html>
