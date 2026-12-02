@@ -47,7 +47,11 @@ export default {
     const url = new URL(request.url);
 
     try {
-      if (url.pathname === "/checkout" && request.method === "GET") {\n        return new Response(CHECKOUT_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });\n      }\n\n      if (url.pathname === "/admin" && request.method === "GET") {
+      if (url.pathname === "/checkout" && request.method === "GET") {
+        return new Response(CHECKOUT_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+      }
+
+      if (url.pathname === "/admin" && request.method === "GET") {
         return new Response(ADMIN_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
       }
 
