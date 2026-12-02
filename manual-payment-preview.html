@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAHS STORE | Pembayaran Manual (Draf)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#f5f1e7;font:16px Arial,sans-serif}
+main{max-width:720px;margin:auto;padding:18px}.panel{background:#111;border:1px solid #806326;border-radius:16px;padding:18px;margin:16px 0}
+h1,h2,label{color:#e9c568}input,button,select{width:100%;padding:13px;margin:7px 0;border-radius:9px}
+input,select{background:#080808;color:white;border:1px solid #806326}button{background:#d8b451;color:#080808;border:0;font-weight:bold;cursor:pointer}
+.qr{display:block;width:min(100%,360px);margin:18px auto;background:white;padding:8px;border-radius:10px}
+.note{background:#241d10;border:1px solid #9b792e;padding:12px;border-radius:9px;line-height:1.5}
+.small{color:#bbb;font-size:13px;line-height:1.5}.hidden{display:none}
+</style>
+</head>
+<body><main>
+<div class="panel">
+<h1>✦ ZAHS STORE</h1><h2>Pembayaran TNG / DuitNow QR</h2>
+<p class="small">DRAF UJIAN SAHAJA — jangan gunakan untuk menerima pesanan sebenar. Harga pakej masih perlu disahkan.</p>
+<label>UID Free Fire</label><input id="uid" inputmode="numeric" placeholder="Masukkan UID">
+<label>Email</label><input id="email" type="email" placeholder="Email pelanggan">
+<label>Pakej diamond</label>
+<select id="pack">
+<option value="100 Diamonds|3">100 Diamonds — RM3.00</option>
+<option value="310 Diamonds|9">310 Diamonds — RM9.00</option>
+<option value="520 Diamonds|15">520 Diamonds — RM15.00</option>
+<option value="1,060 Diamonds|30">1,060 Diamonds — RM30.00</option>
+<option value="2,180 Diamonds|60">2,180 Diamonds — RM60.00</option>
+<option value="5,600 Diamonds|150">5,600 Diamonds — RM150.00</option>
+</select>
+<button onclick="showPayment()">TERUSKAN PEMBAYARAN</button>
+</div>
+<section id="pay" class="panel hidden">
+<h2>Imbas QR untuk bayar</h2><div id="details"></div>
+<div class="note"><b>NOTIS PEMBAYARAN</b><br>Nama penerima DuitNow QR akan dipaparkan sebagai nama penuh pemilik akaun TNG Merchant, bukan ZAHS STORE. Sila pastikan nama penerima adalah betul sebelum mengesahkan pembayaran.</div>
+<img class="qr" src="zahs-store-duitnow-qr.png" alt="QR DuitNow Merchant">
+<p class="small">Sila bayar jumlah tepat seperti tertera. Selepas pembayaran, pilih screenshot resit di bawah. Admin perlu menyemak transaksi sebenar dalam TNG Merchant sebelum meluluskan pesanan.</p>
+<label>Screenshot resit (wajib pilih fail)</label><input id="receipt" type="file" accept="image/*">
+<p id="fileName" class="small">Belum pilih resit.</p>
+<button onclick="sendWA()">HANTAR MAKLUMAT KE WHATSAPP ADMIN</button>
+<div class="note small">WhatsApp akan dibuka dengan butiran pesanan. Pelanggan perlu melampirkan screenshot resit secara manual dalam chat. Pemilihan fail di halaman ini belum memuat naik atau menyimpan resit ke server.</div>
+</section>
+</main>
+<script>
+const ADMIN="601127804867";let ref="";
+function showPayment(){
+ const uid=document.getElementById('uid').value.trim(),email=document.getElementById('email').value.trim();
+ if(!/^\\d{8,12}$/.test(uid)){alert('Masukkan UID 8–12 digit.');return}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){alert('Masukkan email yang sah.');return}
+ const [pack,price]=document.getElementById('pack').value.split('|');
+ ref='ZAHS-'+Date.now().toString().slice(-8);
+ document.getElementById('details').innerHTML='<p>No. pesanan: <b>'+ref+'</b><br>UID: <b>'+uid+'</b><br>Pakej: <b>'+pack+'</b><br>Jumlah: <b>RM '+Number(price).toFixed(2)+'</b><br>Status: <b>MENUNGGU PEMBAYARAN</b></p>';
+ document.getElementById('pay').classList.remove('hidden');document.getElementById('pay').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('receipt').addEventListener('change',e=>document.getElementById('fileName').textContent=e.target.files[0]?'Dipilih: '+e.target.files[0].name:'Belum pilih resit.');
+function sendWA(){
+ if(!document.getElementById('receipt').files[0]){alert('Sila pilih screenshot resit dahulu.');return}
+ if(!ref){alert('Sediakan pesanan dahulu.');return}
+ const [pack,price]=document.getElementById('pack').value.split('|');
+ const msg='ZAHS STORE - BUKTI PEMBAYARAN\\nNo. Pesanan: '+ref+'\\nUID: '+document.getElementById('uid').value+'\\nEmail: '+document.getElementById('email').value+'\\nPakej: '+pack+'\\nJumlah: RM '+Number(price).toFixed(2)+'\\nSaya akan lampirkan screenshot resit dalam chat ini.';
+ window.open('https://wa.me/'+ADMIN+'?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body></html>
