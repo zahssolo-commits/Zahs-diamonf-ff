@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;
 <body>
 <header><h1>✦ ZAHS STORE</h1><div class="muted">ADMIN DASHBOARD · TNG TEST</div></header>
 <main>
-<div class="notice"><b>MOD UJIAN SAHAJA — BUKAN PRODUKSI</b><br>Dashboard ini membaca pesanan daripada Worker TEST. Lulus/Tolak hanya mengubah status pesanan ujian. Tiada semakan transaksi automatik TNG, tiada muat naik resit dan tiada top-up Free Fire dijalankan.</div>
+<div class="notice"><b>MOD UJIAN SAHAJA — BUKAN PRODUKSI</b><br>Dashboard membaca pesanan dan resit private daripada Worker TEST. Admin wajib menyemak transaksi sebenar dalam TNG Merchant. Lulus/Tolak hanya merekodkan status ujian; tiada top-up Free Fire dijalankan.</div>
 <section class="panel">
 <h2>Akses admin ujian</h2>
 <p class="muted">Masukkan TNG_ADMIN_SECRET yang disimpan sebagai Secret pada Worker TEST. Secret hanya disimpan sementara dalam memori tab ini dan tidak dimasukkan ke dalam fail.</p>
@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;
 <button id="refresh">Muat semula</button>
 </div>
 <div class="tablewrap"><table><thead><tr><th>Reference</th><th>UID / Pakej</th><th>Jumlah</th><th>Email</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div id="detailPanel" class="details hidden" aria-live="polite"></div>
+<div id="detailPanel" class="details hidden" aria-live="polite"></div><div id="receiptPanel" class="details hidden"><b>Resit pembayaran</b><p id="receiptStatus" class="muted"></p><img id="receiptImage" alt="Resit pelanggan" style="display:block;max-width:100%;max-height:650px;margin-top:10px;border-radius:8px"></div>
 </section>
 </section>
 <footer class="muted">ZAHS STORE · Branch ujian sahaja. Semak transaksi sebenar dalam TNG Merchant sebelum meluluskan sebarang pembayaran. Screenshot resit sahaja bukan bukti pembayaran.</footer>
@@ -103,12 +103,28 @@ async function loadOrders(){
 function showDetails(reference){
  const o=orders.find(item=>item.reference===reference);
  if(!o)return;
- const fields=[["Reference",o.reference],["UID",o.uid],["Email",o.email],["Pakej",o.packageName||o.packageId],["Jumlah",money(o.amount)],["Kaedah bayaran",o.paymentMethod],["Status bayaran",statusLabel(o.paymentStatus)],["Status top-up",o.topupStatus],["Dicipta",o.createdAt],["Diluluskan pada",o.approvedAt],["Ditolak pada",o.rejectedAt]];
+ const fields=[["Reference",o.reference],["UID",o.uid],["Email",o.email],["Pakej",o.packageName||o.packageId],["Jumlah",money(o.amount)],["Kaedah bayaran",o.paymentMethod],["Status bayaran",statusLabel(o.paymentStatus)],["Status top-up",o.topupStatus],["Dicipta",o.createdAt],["Diluluskan pada",o.approvedAt],["Ditolak pada",o.rejectedAt],["Resit dimuat naik pada",o.receiptUploadedAt]];
  el("detailPanel").innerHTML="<b>Butiran pesanan</b><div class='detailgrid'>"+fields.map(([label,value])=>"<div class='detailitem'><b>"+escapeHtml(label)+":</b> "+escapeHtml(value||"—")+"</div>").join("")+"</div><p class='muted'>Semakan pembayaran sebenar mesti dibuat dalam TNG Merchant. Dashboard ujian ini tidak mengesahkan transaksi dan tidak menjalankan top-up.</p>";
  el("detailPanel").classList.remove("hidden");
  el("detailPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function render(){
+
+async function showReceipt(reference){
+ el("receiptPanel").classList.remove("hidden");
+ el("receiptStatus").textContent="Memuatkan resit secara private…";
+ el("receiptImage").removeAttribute("src");
+ try{
+  const response=await fetch(API+"/tng/admin/receipt?reference="+encodeURIComponent(reference),{headers:{Authorization:"Bearer "+adminSecret},cache:"no-store"});
+  if(!response.ok){let data={};try{data=await response.json()}catch{}throw new Error(data.message||("HTTP "+response.status))}
+  const blob=await response.blob();
+  if(!["image/jpeg","image/png","image/webp"].includes(blob.type))throw new Error("Jenis fail resit tidak dibenarkan.");
+  if(window.receiptObjectUrl)URL.revokeObjectURL(window.receiptObjectUrl);
+  window.receiptObjectUrl=URL.createObjectURL(blob);
+  el("receiptImage").src=window.receiptObjectUrl;
+  el("receiptStatus").textContent="Resit dipaparkan secara private untuk semakan admin. Sahkan transaksi dalam TNG Merchant sebelum merekodkan kelulusan.";
+ }catch(error){el("receiptStatus").textContent=error.message||"Gagal memuatkan resit."}
+}
+\nfunction render(){
  const query=el("search").value.trim().toLowerCase();
  const filter=el("filter").value;
  const filtered=orders.filter(o=>{
