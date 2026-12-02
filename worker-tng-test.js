@@ -57,10 +57,10 @@ export default {
         const email = String(body.email || "").trim();
         const packageId = String(body.packageId || "");
 
-        if (!/^\\d{8,12}$/.test(uid)) {
+        if (!/^\d{8,12}$/.test(uid)) {
           return json({ success: false, message: "UID tidak sah" }, 400, origin);
         }
-        if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           return json({ success: false, message: "Email tidak sah" }, 400, origin);
         }
 
