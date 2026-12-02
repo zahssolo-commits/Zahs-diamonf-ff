@@ -94,11 +94,89 @@ export default {
         }, 201, origin);
       }
 
+
+      if (url.pathname === "/tng/upload-receipt" && request.method === "POST") {
+        if (!env.RECEIPTS_BUCKET) {
+          return json({ success: false, message: "R2 belum dikonfigurasi" }, 503, origin);
+        }
+        const form = await request.formData();
+        const reference = String(form.get("reference") || "").trim();
+        const file = form.get("receipt");
+        if (!/^ZTN-[a-f0-9-]{36}$/i.test(reference)) {
+          return json({ success: false, message: "Reference tidak sah" }, 400, origin);
+        }
+        if (!(file instanceof File) || !file.size) {
+          return json({ success: false, message: "Fail resit diperlukan" }, 400, origin);
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          return json({ success: false, message: "Saiz resit maksimum 5 MB" }, 413, origin);
+        }
+        const orderKey = "tng:" + reference;
+        const saved = await env.ZAHS_ORDERS.get(orderKey);
+        if (!saved) return json({ success: false, message: "Pesanan tidak dijumpai" }, 404, origin);
+        const order = JSON.parse(saved);
+        if (order.paymentStatus !== "WAITING_PAYMENT") {
+          return json({ success: false, message: "Pesanan tidak lagi menerima resit" }, 409, origin);
+        }
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const isJpeg = bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+        const isPng = bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
+        const isWebp = bytes.length >= 12 && String.fromCharCode(...bytes.slice(0,4)) === "RIFF" && String.fromCharCode(...bytes.slice(8,12)) === "WEBP";
+        if (!isJpeg && !isPng && !isWebp) {
+          return json({ success: false, message: "Format tidak disokong. Gunakan JPG, PNG atau WebP." }, 415, origin);
+        }
+        const contentType = isJpeg ? "image/jpeg" : isPng ? "image/png" : "image/webp";
+        const objectKey = "receipts/" + reference + "/" + crypto.randomUUID();
+        await env.RECEIPTS_BUCKET.put(objectKey, bytes, {
+          httpMetadata: { contentType, cacheControl: "private, no-store" },
+          customMetadata: { reference, uploadedAt: new Date().toISOString() }
+        });
+        const oldKey = order.receiptKey;
+        order.receiptKey = objectKey;
+        order.receiptContentType = contentType;
+        order.receiptSize = file.size;
+        order.receiptUploadedAt = new Date().toISOString();
+        await env.ZAHS_ORDERS.put(orderKey, JSON.stringify(order));
+        if (oldKey && oldKey !== objectKey) {
+          try { await env.RECEIPTS_BUCKET.delete(oldKey); } catch {}
+        }
+        return json({
+          success: true,
+          message: "Resit berjaya dimuat naik. Admin masih perlu menyemak transaksi dalam TNG Merchant.",
+          receiptUploadedAt: order.receiptUploadedAt
+        }, 201, origin);
+      }
+
       if (url.pathname.startsWith("/tng/admin/")) {
         const supplied = request.headers.get("Authorization") || "";
         const expected = env.TNG_ADMIN_SECRET;
         if (!expected || supplied !== "Bearer " + expected) {
           return json({ success: false, message: "Unauthorized" }, 401, origin);
+        }
+
+
+        if (url.pathname === "/tng/admin/receipt" && request.method === "GET") {
+          if (!env.RECEIPTS_BUCKET) return json({ success: false, message: "R2 belum dikonfigurasi" }, 503, origin);
+          const reference = url.searchParams.get("reference") || "";
+          if (!/^ZTN-[a-f0-9-]{36}$/i.test(reference)) return json({ success: false, message: "Reference tidak sah" }, 400, origin);
+          const saved = await env.ZAHS_ORDERS.get("tng:" + reference);
+          if (!saved) return json({ success: false, message: "Pesanan tidak dijumpai" }, 404, origin);
+          const order = JSON.parse(saved);
+          if (!order.receiptKey) return json({ success: false, message: "Resit belum dimuat naik" }, 404, origin);
+          const object = await env.RECEIPTS_BUCKET.get(order.receiptKey);
+          if (!object) return json({ success: false, message: "Fail resit tidak dijumpai" }, 404, origin);
+          const contentType = order.receiptContentType || "application/octet-stream";
+          return new Response(object.body, {
+            headers: {
+              "Content-Type": contentType,
+              "Content-Length": String(object.size),
+              "Content-Disposition": "inline; filename=\"receipt\"",
+              "Cache-Control": "private, no-store",
+              "X-Content-Type-Options": "nosniff",
+              "Access-Control-Allow-Origin": origin,
+              "Vary": "Origin"
+            }
+          });
         }
 
         if (url.pathname === "/tng/admin/orders" && request.method === "GET") {
