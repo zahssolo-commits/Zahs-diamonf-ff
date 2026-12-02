@@ -1,65 +1,92 @@
 <!doctype html>
 <html lang="ms">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZAHS STORE | Pembayaran Manual (Draf)</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAHS STORE | Pembayaran Manual (Ujian)</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080808;color:#f5f1e7;font:16px Arial,sans-serif}
 main{max-width:720px;margin:auto;padding:18px}.panel{background:#111;border:1px solid #806326;border-radius:16px;padding:18px;margin:16px 0}
 h1,h2,label{color:#e9c568}input,button,select{width:100%;padding:13px;margin:7px 0;border-radius:9px}
 input,select{background:#080808;color:white;border:1px solid #806326}button{background:#d8b451;color:#080808;border:0;font-weight:bold;cursor:pointer}
-.qr{display:block;width:min(100%,360px);margin:18px auto;background:white;padding:8px;border-radius:10px}
+button:disabled{opacity:.5;cursor:not-allowed}.qr{display:block;width:min(100%,360px);margin:18px auto;background:white;padding:8px;border-radius:10px}
 .note{background:#241d10;border:1px solid #9b792e;padding:12px;border-radius:9px;line-height:1.5}
-.small{color:#bbb;font-size:13px;line-height:1.5}.hidden{display:none}
-</style>
-</head>
+.small{color:#bbb;font-size:13px;line-height:1.5}.hidden{display:none}#message{white-space:pre-wrap;margin:10px 0}
+</style></head>
 <body><main>
 <div class="panel">
 <h1>✦ ZAHS STORE</h1><h2>Pembayaran TNG / DuitNow QR</h2>
-<p class="small">DRAF UJIAN SAHAJA — jangan gunakan untuk menerima pesanan sebenar. Harga pakej masih perlu disahkan.</p>
-<label>UID Free Fire</label><input id="uid" inputmode="numeric" placeholder="Masukkan UID">
+<p class="small">MOD UJIAN SAHAJA. Pesanan dan resit disimpan pada Worker TEST. Admin perlu menyemak transaksi sebenar dalam TNG Merchant. Tiada top-up automatik.</p>
+<label>UID Free Fire</label><input id="uid" inputmode="numeric" maxlength="12" placeholder="Masukkan UID">
 <label>Email</label><input id="email" type="email" placeholder="Email pelanggan">
 <label>Pakej diamond</label>
 <select id="pack">
-<option value="100 Diamonds|3">100 Diamonds — RM3.00</option>
-<option value="310 Diamonds|9">310 Diamonds — RM9.00</option>
-<option value="520 Diamonds|15">520 Diamonds — RM15.00</option>
-<option value="1,060 Diamonds|30">1,060 Diamonds — RM30.00</option>
-<option value="2,180 Diamonds|60">2,180 Diamonds — RM60.00</option>
-<option value="5,600 Diamonds|150">5,600 Diamonds — RM150.00</option>
+<option value="100">100 Diamonds — RM3.00</option>
+<option value="310">310 Diamonds — RM9.00</option>
+<option value="520">520 Diamonds — RM15.00</option>
+<option value="1060">1,060 Diamonds — RM30.00</option>
+<option value="2180">2,180 Diamonds — RM60.00</option>
+<option value="5600">5,600 Diamonds — RM150.00</option>
 </select>
-<button onclick="showPayment()">TERUSKAN PEMBAYARAN</button>
+<button id="create">TERUSKAN PEMBAYARAN</button>
+<div id="message" class="small" role="status"></div>
 </div>
 <section id="pay" class="panel hidden">
 <h2>Imbas QR untuk bayar</h2><div id="details"></div>
 <div class="note"><b>NOTIS PEMBAYARAN</b><br>Nama penerima DuitNow QR akan dipaparkan sebagai nama penuh pemilik akaun TNG Merchant, bukan ZAHS STORE. Sila pastikan nama penerima adalah betul sebelum mengesahkan pembayaran.</div>
 <img class="qr" src="zahs-store-duitnow-qr.png" alt="QR DuitNow Merchant">
-<p class="small">Sila bayar jumlah tepat seperti tertera. Selepas pembayaran, pilih screenshot resit di bawah. Admin perlu menyemak transaksi sebenar dalam TNG Merchant sebelum meluluskan pesanan.</p>
-<label>Screenshot resit (wajib pilih fail)</label><input id="receipt" type="file" accept="image/*">
-<p id="fileName" class="small">Belum pilih resit.</p>
-<button onclick="sendWA()">HANTAR MAKLUMAT KE WHATSAPP ADMIN</button>
-<div class="note small">WhatsApp akan dibuka dengan butiran pesanan. Pelanggan perlu melampirkan screenshot resit secara manual dalam chat. Pemilihan fail di halaman ini belum memuat naik atau menyimpan resit ke server.</div>
+<p class="small">Sila bayar jumlah tepat seperti tertera. Selepas membayar, muat naik gambar resit di bawah. Admin akan menyemak transaksi sebenar dalam TNG Merchant.</p>
+<label>Gambar resit (JPG, PNG atau WebP; maksimum 5 MB)</label><input id="receipt" type="file" accept="image/jpeg,image/png,image/webp">
+<button id="upload" disabled>MUAT NAIK RESIT</button>
+<div id="uploadMessage" class="small" role="status">Belum pilih resit.</div>
+<button id="sendWA" disabled>HANTAR MAKLUMAT KE WHATSAPP ADMIN</button>
 </section>
 </main>
 <script>
-const ADMIN="601127804867";let ref="";
-function showPayment(){
- const uid=document.getElementById('uid').value.trim(),email=document.getElementById('email').value.trim();
- if(!/^\\d{8,12}$/.test(uid)){alert('Masukkan UID 8–12 digit.');return}
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){alert('Masukkan email yang sah.');return}
- const [pack,price]=document.getElementById('pack').value.split('|');
- ref='ZAHS-'+Date.now().toString().slice(-8);
- document.getElementById('details').innerHTML='<p>No. pesanan: <b>'+ref+'</b><br>UID: <b>'+uid+'</b><br>Pakej: <b>'+pack+'</b><br>Jumlah: <b>RM '+Number(price).toFixed(2)+'</b><br>Status: <b>MENUNGGU PEMBAYARAN</b></p>';
- document.getElementById('pay').classList.remove('hidden');document.getElementById('pay').scrollIntoView({behavior:'smooth'});
-}
-document.getElementById('receipt').addEventListener('change',e=>document.getElementById('fileName').textContent=e.target.files[0]?'Dipilih: '+e.target.files[0].name:'Belum pilih resit.');
-function sendWA(){
- if(!document.getElementById('receipt').files[0]){alert('Sila pilih screenshot resit dahulu.');return}
- if(!ref){alert('Sediakan pesanan dahulu.');return}
- const [pack,price]=document.getElementById('pack').value.split('|');
- const msg='ZAHS STORE - BUKTI PEMBAYARAN\\nNo. Pesanan: '+ref+'\\nUID: '+document.getElementById('uid').value+'\\nEmail: '+document.getElementById('email').value+'\\nPakej: '+pack+'\\nJumlah: RM '+Number(price).toFixed(2)+'\\nSaya akan lampirkan screenshot resit dalam chat ini.';
- window.open('https://wa.me/'+ADMIN+'?text='+encodeURIComponent(msg),'_blank');
-}
-</script>
-</body></html>
+const API="https://zahs-store-tng-test.zahssolo.workers.dev";
+const ADMIN="601127804867";
+let currentOrder=null,uploaded=false;
+const el=id=>document.getElementById(id);
+function say(id,text,error=false){el(id).textContent=text;el(id).style.color=error?"#ff9292":"#bbb"}
+function money(cents){return "RM "+(Number(cents)/100).toFixed(2)}
+el("create").addEventListener("click",async()=>{
+ const uid=el("uid").value.trim(),email=el("email").value.trim(),packageId=el("pack").value;
+ if(!/^\d{8,12}$/.test(uid)){say("message","UID mesti 8 hingga 12 digit.",true);return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("message","Masukkan email yang sah.",true);return}
+ el("create").disabled=true;say("message","Sedang mencipta pesanan…");
+ try{
+  const response=await fetch(API+"/tng/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid,email,packageId})});
+  const data=await response.json();
+  if(!response.ok||!data.success)throw new Error(data.message||"Pesanan gagal dibuat.");
+  currentOrder=data.order;uploaded=false;
+  el("details").innerHTML="<p>No. pesanan: <b>"+currentOrder.reference+"</b><br>UID: <b>"+currentOrder.uid+"</b><br>Pakej: <b>"+currentOrder.packageName+"</b><br>Jumlah: <b>"+money(currentOrder.amount)+"</b><br>Status: <b>MENUNGGU PEMBAYARAN</b></p>";
+  el("pay").classList.remove("hidden");el("receipt").value="";el("upload").disabled=true;el("sendWA").disabled=true;
+  say("message","Pesanan berjaya dibuat. Sila buat pembayaran menggunakan QR.");
+  el("pay").scrollIntoView({behavior:"smooth"});
+ }catch(error){say("message",error.message||"Ralat sambungan.",true)}
+ finally{el("create").disabled=false}
+});
+el("receipt").addEventListener("change",()=>{
+ const file=el("receipt").files[0];uploaded=false;el("sendWA").disabled=true;
+ if(!file){el("upload").disabled=true;say("uploadMessage","Belum pilih resit.");return}
+ const allowed=["image/jpeg","image/png","image/webp"];
+ if(!allowed.includes(file.type)||file.size>5*1024*1024){el("upload").disabled=true;say("uploadMessage","Pilih JPG, PNG atau WebP dengan saiz maksimum 5 MB.",true);return}
+ el("upload").disabled=false;say("uploadMessage","Fail dipilih: "+file.name);
+});
+el("upload").addEventListener("click",async()=>{
+ const file=el("receipt").files[0];if(!currentOrder||!file)return;
+ const form=new FormData();form.append("reference",currentOrder.reference);form.append("receipt",file,file.name);
+ el("upload").disabled=true;say("uploadMessage","Sedang memuat naik resit…");
+ try{
+  const response=await fetch(API+"/tng/upload-receipt",{method:"POST",body:form});
+  const data=await response.json();
+  if(!response.ok||!data.success)throw new Error(data.message||"Muat naik gagal.");
+  uploaded=true;el("sendWA").disabled=false;
+  say("uploadMessage","Resit berjaya disimpan secara private. Admin masih perlu mengesahkan pembayaran dalam TNG Merchant.");
+ }catch(error){say("uploadMessage",error.message||"Muat naik gagal.",true);el("upload").disabled=false}
+});
+el("sendWA").addEventListener("click",()=>{
+ if(!currentOrder||!uploaded)return;
+ const msg="ZAHS STORE - BUKTI PEMBAYARAN\nReference: "+currentOrder.reference+"\nUID: "+currentOrder.uid+"\nEmail: "+currentOrder.email+"\nPakej: "+currentOrder.packageName+"\nJumlah: "+money(currentOrder.amount)+"\nResit telah dimuat naik ke sistem. Sila semak transaksi dalam TNG Merchant.";
+ window.open("https://wa.me/"+ADMIN+"?text="+encodeURIComponent(msg),"_blank");
+});
+</script></body></html>
