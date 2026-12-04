@@ -1,253 +1,60 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZAHS STORE | Free Fire Top-Up</title>
-<meta name="description" content="ZAHS STORE - Free Fire Diamond Top-Up">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090611">
+<title>ZAHS STORE — Game Top-Up</title>
+<meta name="description" content="ZAHS STORE — top up game digital dengan mudah dan selamat.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#f5f1e7;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#080808f2;border-bottom:1px solid #9b792e;padding:17px 20px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:22px;font-weight:900;color:#e9c568;letter-spacing:1px}
-header a{color:#e9c568;text-decoration:none}
-.wrap{max-width:1050px;margin:auto;padding:20px}
-.hero{padding:45px 25px;border:1px solid #9b792e;border-radius:20px;background:radial-gradient(circle at 80% 20%,#6b501b 0%,transparent 35%),linear-gradient(120deg,#17130b,#080808);text-align:center}
-.hero small{color:#e9c568;letter-spacing:3px}
-.hero h1{font-size:clamp(32px,7vw,55px);margin:15px 0;color:#f1cf79}
-.hero p{color:#c5bda9;line-height:1.6}
-.section-title{color:#e9c568;margin:30px 0 15px}
-.catalog,.payment,.about{background:#111;border:1px solid #55431f;border-radius:18px;padding:20px;margin-top:22px}
-label{display:block;margin:15px 0 8px;color:#e9c568;font-weight:bold}
-input{width:100%;padding:14px;background:#080808;border:1px solid #665329;border-radius:10px;color:white;font-size:16px}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.pack{padding:15px;background:#171717;color:white;border:1px solid #665329;border-radius:12px;text-align:left;cursor:pointer}
-.pack strong{display:block;margin-bottom:7px}
-.pack small{color:#e9c568}
-.pack.selected{border:2px solid #edc75e;background:#29200e}
-.summary{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #393021}
-button.action{width:100%;padding:15px;margin-top:16px;border:0;border-radius:10px;background:linear-gradient(100deg,#a77a20,#f0d17b);color:#080808;font-weight:900;font-size:16px;cursor:pointer}
-button.secondary{width:100%;padding:12px;margin-top:10px;background:#171717;color:#e9c568;border:1px solid #9b792e;border-radius:10px;cursor:pointer}
-.hint{font-size:12px;color:#aaa;line-height:1.6}
-.hidden{display:none}
-.qr{display:block;width:min(100%,360px);margin:20px auto;background:white;border-radius:12px;padding:10px}
-.orderbox{padding:15px;background:#19160e;border:1px solid #a77a20;border-radius:12px;line-height:1.8}
-.status{color:#f1cf79;font-weight:bold}
-.about p{color:#bbb;line-height:1.7}
-footer{text-align:center;padding:30px;color:#8d805f;font-size:13px}
-@media(max-width:500px){.wrap{padding:13px}.hero{padding:35px 16px}.packages{grid-template-columns:1fr}}
+:root{--bg:#090611;--panel:#130e20;--panel2:#1b1230;--purple:#a855f7;--violet:#7c3aed;--gold:#f5c76b;--text:#f8f4ff;--muted:#aaa0b9;--line:#35234d;--green:#65e6a5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#321451 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.topbar{position:sticky;top:0;z-index:20;background:#090611eF;backdrop-filter:blur(16px);border-bottom:1px solid #35234d}.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-weight:950;letter-spacing:1.5px;font-size:21px}.logo b{color:var(--gold)}.logo span{color:#c084fc}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--gold)}.nav-cta,.primary{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(110deg,#8b35d6,#bd73ff 55%,#f1c66d);color:#13091d;font-weight:850;cursor:pointer;box-shadow:0 8px 30px #8b35d633}
+main{max-width:1180px;margin:auto;padding:28px 22px 70px}.hero{position:relative;overflow:hidden;border:1px solid #57347b;border-radius:26px;padding:54px 42px;background:linear-gradient(110deg,#1a0d2c 0%,#241039 48%,#120b1c 100%);box-shadow:0 20px 70px #0006}.hero:after{content:"✦";position:absolute;right:8%;top:-60px;font-size:270px;color:#bd73ff12;transform:rotate(15deg)}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.04;margin:14px 0}.hero h1 span{background:linear-gradient(90deg,#fff,#d8a7ff,#f5c76b);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#c5b8d4;max-width:580px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.ghost{border:1px solid #77509a;background:#160d22;color:#eadcf8;border-radius:12px;padding:12px 18px;font-weight:750}.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;color:#c6b6d7;font-size:12px}.trust span:before{content:"✓";color:var(--green);margin-right:7px;font-weight:900}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:36px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.games{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.game{cursor:pointer;text-align:left;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#1b1230,#100b19);padding:13px;color:var(--text);transition:.2s}.game:hover,.game.active{border-color:#bd73ff;transform:translateY(-2px);box-shadow:0 10px 30px #8b35d622}.game.active{outline:1px solid #bd73ff}.game-art{height:100px;border-radius:12px;display:grid;place-items:center;font-size:39px;font-weight:900;letter-spacing:-2px;background:radial-gradient(circle at 70% 25%,#8c44c8,#28133e 58%,#100a19)}.game:nth-child(2) .game-art{background:radial-gradient(circle at 70% 25%,#d89a3e,#45231d 58%,#130c18)}.game:nth-child(3) .game-art{background:radial-gradient(circle at 70% 25%,#a6b7a2,#35433a 58%,#111719)}.game:nth-child(4) .game-art{background:radial-gradient(circle at 70% 25%,#79b9e8,#233a62 58%,#101522)}.game:nth-child(5) .game-art{background:radial-gradient(circle at 70% 25%,#e15d7a,#542039 58%,#180c19)}.game strong{display:block;margin:10px 0 2px}.game small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.8fr);gap:18px;margin-top:20px}.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#171023,#100b18);padding:22px}.panel h3{margin:0 0 4px;font-size:19px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}.field{margin:16px 0}.field label{display:block;font-weight:750;font-size:13px;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #49335f;background:#0b0711;color:white;padding:13px 14px;border-radius:11px;outline:none}.field input:focus,.field select:focus{border-color:#bd73ff;box-shadow:0 0 0 3px #bd73ff20}.hint{font-size:11px;color:#a99bb7;margin-top:6px}.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pack{border:1px solid #49335f;background:#120c1b;color:white;border-radius:12px;padding:13px;text-align:left;cursor:pointer}.pack.selected{border-color:var(--gold);background:#2b1d2b;box-shadow:inset 0 0 0 1px #f5c76b66}.pack b{display:block}.pack small{color:var(--gold)}.pill{display:inline-block;border:1px solid #5e3b7a;border-radius:99px;padding:3px 8px;color:#d9b5ff;font-size:10px;margin-left:7px}.summary{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #30223e;padding:12px 0;color:var(--muted)}.summary b{color:white}.paymethods{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paymethod{padding:13px;border:1px solid #49335f;border-radius:12px;background:#120c1b;color:white;cursor:pointer;text-align:left}.paymethod.active{border-color:var(--gold);background:#2b1d2b}.paymethod small{display:block;color:var(--muted);font-size:11px}.primary{width:100%;margin-top:16px;padding:15px}.notice{border:1px solid #755728;background:#241b10;color:#e9d3a0;padding:12px;border-radius:12px;font-size:11px;margin-top:14px}.status{color:var(--gold);font-weight:800}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}.step{border:1px solid var(--line);border-radius:16px;padding:17px;background:#130e20}.step i{font-style:normal;color:var(--gold);font-size:22px}.step b{display:block;margin:7px 0}.step p{margin:0;color:var(--muted);font-size:12px}.footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;color:#8e819e;font-size:12px}.modal{position:fixed;inset:0;z-index:50;background:#000b;display:none;place-items:center;padding:18px}.modal.show{display:grid}.modalbox{width:min(480px,100%);background:#160f21;border:1px solid #62417d;border-radius:20px;padding:22px}.modalbox h3{margin-top:0}.close{float:right;border:0;background:transparent;color:white;font-size:22px;cursor:pointer}.hidden{display:none!important}
+@media(max-width:850px){.games{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.hero{padding:40px 25px}}
+@media(max-width:560px){.nav{padding:12px 15px}.navlinks{display:none}main{padding:18px 14px 50px}.hero{padding:34px 20px}.games{grid-template-columns:repeat(2,1fr);gap:10px}.game-art{height:82px}.panel{padding:17px}.how{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="brand">✦ ZAHS STORE</div>
- <a href="#catalog">💎 TOP UP</a>
-</header>
-
-<main class="wrap">
-
-<section class="hero">
- <small>PREMIUM DIGITAL GAME STORE</small>
- <h1>ZAHS STORE</h1>
- <p>FREE FIRE DIAMOND TOP-UP</p>
- <p>Top-up diamond dengan mudah. Pilih pakej, masukkan UID dan buat pembayaran melalui DuitNow QR.</p>
-</section>
-
-<section id="catalog" class="catalog">
- <h2 class="section-title">💎 FREE FIRE DIAMONDS</h2>
- <p class="hint">Pilih pakej diamond dan masukkan maklumat akaun permainan anda.</p>
-
- <label for="uid">Player ID (UID)</label>
- <input id="uid" inputmode="numeric" maxlength="12" placeholder="Masukkan UID Free Fire">
-
-<label for="email">Email</label>
-<input id="email" type="email" placeholder="Masukkan email anda">
-
-<label for="nick">Nickname (optional)</label>
-<input id="nick" maxlength="30" placeholder="Nama dalam game">
-
-<label>Kaedah pembayaran</label>
-<div class="packages" id="paymentMethods">
-  <button class="pack selected" type="button" onclick="selectPayment('DuitNow QR',this)">
-    <strong>DuitNow QR</strong>
-  </button>
-  <button class="pack" type="button" onclick="selectPayment('Touch n Go eWallet',this)">
-    <strong>Touch 'n Go eWallet</strong>
-  </button>
-  <button class="pack" type="button" onclick="selectPayment('ShopeePay / SPayLater',this)">
-    <strong>ShopeePay / SPayLater</strong>
-  </button>
-  <button class="pack" type="button" onclick="selectPayment('Online Banking FPX',this)">
-    <strong>Online Banking (FPX)</strong>
-  </button>
+<header class="topbar"><nav class="nav"><a class="logo" href="#"><b>✦</b> ZAHS <span>STORE</span></a><div class="navlinks"><a href="#games">Game</a><a href="#topup">Top Up</a><a href="#cara">Cara Pembelian</a></div><a class="nav-cta" href="#topup">MULA TOP UP</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">✦ PREMIUM GAME TOP-UP PLATFORM</div><h1>LEVEL UP YOUR<br><span>GAME EXPERIENCE.</span></h1><p>Top up game kegemaran anda dengan pengalaman pembelian yang mudah. Pilih game, pilih pakej dan ikut arahan pembayaran.</p><div class="hero-actions"><a class="nav-cta" href="#games">PILIH GAME SEKARANG</a><a class="ghost" href="#cara">CARA PEMBELIAN</a></div><div class="trust"><span>Mesra telefon</span><span>Harga dipaparkan sebelum bayar</span><span>Sokongan pelanggan</span></div></section>
+<section id="games"><div class="section-head"><div><h2>Pilih Game Anda</h2><p>Pilih permainan untuk melihat pilihan top-up.</p></div></div><div class="games" id="gameList"></div></section>
+<section id="topup"><div class="section-head"><div><h2>Maklumat Top-Up</h2><p>Pastikan ID pemain betul sebelum membuat pesanan.</p></div></div>
+<div class="layout"><div class="panel"><h3 id="selectedGameTitle">Free Fire Diamonds</h3><p class="sub" id="gameDescription">Masukkan Player ID anda dan pilih pakej.</p>
+<div class="field"><label for="playerId" id="playerLabel">Player ID / UID</label><input id="playerId" placeholder="Masukkan Player ID" autocomplete="off"><div class="hint" id="playerHint">Semak UID dalam profil permainan anda.</div></div>
+<div class="field hidden" id="serverField"><label for="serverId">Server / Zone ID</label><input id="serverId" placeholder="Masukkan Server atau Zone ID"></div>
+<div class="field"><label for="email">Email untuk status pesanan</label><input id="email" type="email" placeholder="nama@email.com" autocomplete="email"></div>
+<div class="field"><label>Pilih pakej</label><div class="packages" id="packageList"></div></div>
+<div class="field"><label>Kaedah pembayaran</label><div class="paymethods"><button type="button" class="paymethod active" data-method="toy yibpay" onclick="choosePay('toyyibpay',this)"><b>ToyyibPay</b><small>Online banking / FPX (jika diaktifkan)</small></button><button type="button" class="paymethod" data-method="duitnow" onclick="choosePay('duitnow',this)"><b>DuitNow QR</b><small>QR pembayaran (pengesahan server diperlukan)</small></button></div></div>
 </div>
-
- <label>Pilih pakej</label>
- <div class="packages" id="packages"></div>
-
- <div class="summary">
-  <span>Pakej</span><strong id="chosen">Belum dipilih</strong>
- </div>
- <div class="summary">
-  <span>Jumlah bayaran</span><strong id="total">RM 0.00</strong>
- </div>
-
- <button class="action" onclick="createOrder()">TERUSKAN PEMBAYARAN</button>
- <p class="hint">Harga di atas masih harga contoh. Sahkan harga sebenar sebelum menerima pesanan pelanggan.</p>
-</section>
-
-<section id="payment" class="payment hidden">
- <h2 class="section-title">💳 PEMBAYARAN DUITNOW</h2>
-
- <div class="orderbox">
-  <div>Nombor pesanan: <strong id="orderRef"></strong></div>
-  <div>UID: <strong id="orderUid"></strong></div>
-  <div>Pakej: <strong id="orderPackage"></strong></div>
-  <div>Jumlah: <strong id="orderTotal"></strong></div>
-  <div>Status: <span class="status">PENDING PAYMENT</span></div>
- </div>
-
- <img class="qr" src="zahs-store-duitnow-qr.png" alt="ZAHS STORE DuitNow QR">
-
- <p style="text-align:center;color:#e9c568;font-weight:bold">IMBAS QR UNTUK MEMBUAT BAYARAN</p>
- <p class="hint">
-  1. Imbas QR menggunakan aplikasi bank atau e-wallet yang menyokong DuitNow QR.<br>
-  2. Masukkan jumlah yang tepat seperti tertera di atas.<br>
-  3. Semak nama penerima sebelum mengesahkan pembayaran.<br>
-  4. Simpan resit pembayaran untuk rujukan.
- </p>
-
- <button class="secondary" onclick="copyReference()">SALIN NOMBOR PESANAN</button>
-
- <div class="orderbox" style="margin-top:15px">
-  <strong class="status">PENGESAHAN MANUAL</strong>
-  <p class="hint">Pesanan belum disahkan atau diproses. Admin perlu menyemak transaksi sebenar dalam TNG Business terlebih dahulu. Jangan anggap screenshot resit sebagai bukti bayaran yang telah diterima.</p>
- </div>
-</section>
-
-<section class="about">
- <h2 class="section-title">ABOUT ZAHS STORE</h2>
- <p>ZAHS STORE menyediakan perkhidmatan top-up permainan digital. Setiap pesanan perlu melalui pengesahan pembayaran sebelum proses top-up dilakukan.</p>
-</section>
-
+<aside class="panel"><h3>Ringkasan Pesanan</h3><p class="sub">Semak butiran sebelum meneruskan.</p><div class="summary"><span>Game</span><b id="sumGame">Free Fire</b></div><div class="summary"><span>Pakej</span><b id="sumPack">Belum dipilih</b></div><div class="summary"><span>Bayaran</span><b id="sumMethod">ToyyibPay</b></div><div class="summary"><span>Jumlah</span><b id="sumPrice">RM 0.00</b></div><button class="primary" id="orderBtn" onclick="submitOrder()">TERUSKAN</button><div class="notice"><b>Nota penting:</b> Harga dan pakej yang dipaparkan ialah data demo sehingga katalog supplier disahkan. Pesanan sebenar hanya akan diproses selepas backend, pembayaran dan supplier diuji. Jangan hantar bayaran ke akaun yang tidak disahkan.</div></aside></div></section>
+<section id="cara"><div class="section-head"><div><h2>Cara Pembelian</h2><p>Proses ringkas untuk membuat pesanan.</p></div></div><div class="how"><div class="step"><i>01</i><b>Pilih game & pakej</b><p>Pilih permainan, masukkan ID pemain dan semak pakej yang dikehendaki.</p></div><div class="step"><i>02</i><b>Buat pembayaran</b><p>Ikut arahan daripada penyedia pembayaran yang disahkan.</p></div><div class="step"><i>03</i><b>Status pesanan</b><p>Top-up hanya dihantar selepas pembayaran disahkan dan supplier menyokong produk tersebut.</p></div></div></section>
 </main>
-
-<footer>© 2026 ZAHS STORE • DIGITAL GAME STORE</footer>
-
+<footer class="footer">© 2026 ZAHS STORE · PREMIUM GAME TOP-UP · Hubungi admin untuk bantuan.</footer>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()" aria-label="Tutup">×</button><h3 id="modalTitle">Makluman</h3><div id="modalText"></div><button class="primary" onclick="closeModal()">FAHAM</button></div></div>
 <script>
-const items=[
- {name:'100 Diamonds',price:3},
- {name:'310 Diamonds',price:9},
- {name:'520 Diamonds',price:15},
- {name:'1,060 Diamonds',price:30},
- {name:'2,180 Diamonds',price:60},
- {name:'5,600 Diamonds',price:150}
+const API_BASE='https://zahs-store-api.zahssolo.workers.dev';
+const games=[
+{id:'freefire',name:'Free Fire',label:'Diamonds',icon:'FF',status:'Semakan supplier',idLabel:'Player ID / UID',hint:'Masukkan UID Free Fire (8–12 digit).',server:false,packages:[['100 Diamonds','RM 3.00','ff-100'],['310 Diamonds','RM 9.00','ff-310'],['520 Diamonds','RM 15.00','ff-520'],['1,060 Diamonds','RM 30.00','ff-1060'],['2,180 Diamonds','RM 60.00','ff-2180'],['5,600 Diamonds','RM 150.00','ff-5600']]},
+{id:'mlbb',name:'Mobile Legends',label:'Diamonds',icon:'ML',status:'Supplier belum disahkan',idLabel:'User ID',hint:'Masukkan User ID Mobile Legends.',server:true,packages:[['86 Diamonds','Harga akan disahkan','ml-86'],['172 Diamonds','Harga akan disahkan','ml-172'],['257 Diamonds','Harga akan disahkan','ml-257'],['706 Diamonds','Harga akan disahkan','ml-706']]},
+{id:'pubgm',name:'PUBG Mobile',label:'UC',icon:'PUBG',status:'Supplier belum disahkan',idLabel:'Player ID',hint:'Masukkan Character ID PUBG Mobile.',server:false,packages:[['60 UC','Harga akan disahkan','pubg-60'],['325 UC','Harga akan disahkan','pubg-325'],['660 UC','Harga akan disahkan','pubg-660'],['1,800 UC','Harga akan disahkan','pubg-1800']]},
+{id:'roblox',name:'Roblox',label:'Robux',icon:'R',status:'Supplier belum disahkan',idLabel:'Username Roblox',hint:'Semak username anda dengan teliti.',server:false,packages:[['80 Robux','Harga akan disahkan','rbx-80'],['400 Robux','Harga akan disahkan','rbx-400'],['800 Robux','Harga akan disahkan','rbx-800']]},
+{id:'valorant',name:'Valorant',label:'Points',icon:'V',status:'Supplier belum disahkan',idLabel:'Riot ID',hint:'Masukkan Riot ID termasuk #tag.',server:false,packages:[['475 VP','Harga akan disahkan','val-475'],['1,000 VP','Harga akan disahkan','val-1000'],['2,050 VP','Harga akan disahkan','val-2050']]}
 ];
-
-let selected=-1;
-let currentReference='';
-let selectedPayment='DuitNow QR';
-
-function selectPayment(method,button){
-  selectedPayment=method;
-  document.querySelectorAll('#paymentMethods .pack')
-    .forEach(x=>x.classList.remove('selected'));
-  button.classList.add('selected');
-}
-
-const box=document.getElementById('packages');
-
-items.forEach((p,i)=>{
- const b=document.createElement('button');
- b.className='pack';
- b.innerHTML=`<strong>${p.name}</strong><small>RM ${p.price.toFixed(2)}</small>`;
- b.onclick=()=>{
-  selected=i;
-  document.querySelectorAll('.pack').forEach(x=>x.classList.remove('selected'));
-  b.classList.add('selected');
-  document.getElementById('chosen').textContent=p.name;
-  document.getElementById('total').textContent='RM '+p.price.toFixed(2);
- };
- box.appendChild(b);
-});
-
- async function createOrder(){
-  const uid = document.getElementById('uid').value.trim();
-  const email = document.getElementById('email').value.trim();
-
-  if(!/^[0-9]{8,12}$/.test(uid)){
-    alert('Masukkan UID yang sah (8 hingga 12 digit).');
-    return;
-  }
-
-  if(selected < 0){
-    alert('Sila pilih pakej dahulu.');
-    return;
-  }
-
-  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    alert('Masukkan email yang sah.');
-    return;
-  }
-
-  const p = items[selected];
-  const packageId = String(p.name.match(/[0-9]+/)?.[0] || '');
-
-  if(!packageId){
-    alert('Pakej tidak dapat dikenal pasti.');
-    return;
-  }
-
-  try{
-    alert('Sedang menyediakan pembayaran...');
-
-    const response = await fetch(
-      'https://zahs-store-api.zahssolo.workers.dev/create-bill',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          uid: uid,
-          packageId: packageId,
-          email: email,
-          paymentMethod: selectedPayment
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if(!response.ok || !result.success){
-      alert(result.message || 'Gagal menyediakan pembayaran.');
-      return;
-    }
-
-    if(result.paymentUrl){
-      window.location.href = result.paymentUrl;
-    }else{
-      alert('Link pembayaran tidak diterima.');
-    }
-
-  }catch(error){
-    alert('Sambungan pembayaran gagal. Sila cuba lagi.');
-  }
-}
-
-function copyReference(){
- if(!currentReference)return;
- if(navigator.clipboard){
-  navigator.clipboard.writeText(currentReference)
-   .then(()=>alert('Nombor pesanan berjaya disalin.'))
-   .catch(()=>alert('Nombor pesanan: '+currentReference));
- }else{
-  alert('Nombor pesanan: '+currentReference);
- }
-}
+let currentGame=games[0],selectedPackage=null,paymentMethod='toyyibpay';
+const money=s=>s.startsWith('RM')?s:'—';
+function renderGames(){document.getElementById('gameList').innerHTML=games.map(g=>'<button class="game '+(g.id===currentGame.id?'active':'')+'" data-game="'+g.id+'"><div class="game-art">'+g.icon+'</div><strong>'+g.name+'</strong><small>'+g.label+' · '+g.status+'</small></button>').join('');document.querySelectorAll('.game').forEach(b=>b.addEventListener('click',()=>selectGame(b.dataset.game)));}
+function selectGame(id){currentGame=games.find(g=>g.id===id);selectedPackage=null;document.getElementById('selectedGameTitle').textContent=currentGame.name+' '+currentGame.label;document.getElementById('gameDescription').textContent='Masukkan maklumat pemain dan pilih pakej '+currentGame.label+'.';document.getElementById('playerLabel').textContent=currentGame.idLabel;document.getElementById('playerHint').textContent=currentGame.hint;document.getElementById('playerId').placeholder=currentGame.idLabel;document.getElementById('serverField').classList.toggle('hidden',!currentGame.server);renderGames();renderPackages();updateSummary();}
+function renderPackages(){document.getElementById('packageList').innerHTML=currentGame.packages.map((p,i)=>'<button type="button" class="pack '+(selectedPackage===i?'selected':'')+'" data-pack="'+i+'"><b>'+p[0]+'</b><small>'+p[1]+'</small></button>').join('');document.querySelectorAll('.pack').forEach(b=>b.addEventListener('click',()=>{selectedPackage=Number(b.dataset.pack);renderPackages();updateSummary();}));}
+function choosePay(method,button){paymentMethod=method;document.querySelectorAll('.paymethod').forEach(x=>x.classList.remove('active'));button.classList.add('active');updateSummary();}
+function updateSummary(){const p=selectedPackage===null?null:currentGame.packages[selectedPackage];document.getElementById('sumGame').textContent=currentGame.name;document.getElementById('sumPack').textContent=p?p[0]:'Belum dipilih';document.getElementById('sumPrice').textContent=p?p[1]:'RM 0.00';document.getElementById('sumMethod').textContent=paymentMethod==='toyyibpay'?'ToyyibPay':'DuitNow QR';}
+function showModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').innerHTML=html;document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+async function submitOrder(){const playerId=document.getElementById('playerId').value.trim();const email=document.getElementById('email').value.trim();const serverId=document.getElementById('serverId').value.trim();const p=selectedPackage===null?null:currentGame.packages[selectedPackage];if(!playerId||!email||!p){showModal('Maklumat belum lengkap','Sila masukkan ID pemain, email dan pilih pakej.');return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showModal('Email tidak sah','Sila masukkan alamat email yang betul.');return;}if(currentGame.server&&!serverId){showModal('Server ID diperlukan','Masukkan Server / Zone ID untuk Mobile Legends.');return;}if(p[1].includes('disahkan')){showModal('Produk belum tersedia','Harga dan sambungan supplier untuk '+currentGame.name+' belum disahkan. Produk ini belum boleh menerima pesanan sebenar.');return;}const btn=document.getElementById('orderBtn');btn.disabled=true;btn.textContent='SEDANG MENYEDIAKAN...';try{const response=await fetch(API_BASE+'/create-bill',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game:currentGame.id,uid:playerId,serverId:serverId||null,email,packageId:p[2],packageName:p[0],paymentMethod})});let result={};try{result=await response.json();}catch{}if(!response.ok||!result.success){showModal('Pembayaran belum tersedia',result.message||'Backend pembayaran belum mengesahkan pesanan. Tiada bayaran dibuat. Sila cuba kemudian.');return;}if(result.paymentUrl){location.href=result.paymentUrl;return;}showModal('Pesanan diterima','Backend tidak memulangkan pautan pembayaran. Status pesanan belum disahkan.');}catch(e){showModal('Sambungan gagal','Tidak dapat menghubungi server ZAHS STORE. Tiada bayaran dibuat.');}finally{btn.disabled=false;btn.textContent='TERUSKAN';}}
+renderGames();renderPackages();updateSummary();
 </script>
-
 </body>
 </html>
