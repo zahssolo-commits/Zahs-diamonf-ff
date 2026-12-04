@@ -15,13 +15,57 @@ main{max-width:1180px;margin:auto;padding:28px 22px 70px}.hero{position:relative
 .layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.8fr);gap:18px;margin-top:20px}.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#171023,#100b18);padding:22px}.panel h3{margin:0 0 4px;font-size:19px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}.field{margin:16px 0}.field label{display:block;font-weight:750;font-size:13px;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #49335f;background:#0b0711;color:white;padding:13px 14px;border-radius:11px;outline:none}.field input:focus,.field select:focus{border-color:#bd73ff;box-shadow:0 0 0 3px #bd73ff20}.hint{font-size:11px;color:#a99bb7;margin-top:6px}.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pack{border:1px solid #49335f;background:#120c1b;color:white;border-radius:12px;padding:13px;text-align:left;cursor:pointer}.pack.selected{border-color:var(--gold);background:#2b1d2b;box-shadow:inset 0 0 0 1px #f5c76b66}.pack b{display:block}.pack small{color:var(--gold)}.pill{display:inline-block;border:1px solid #5e3b7a;border-radius:99px;padding:3px 8px;color:#d9b5ff;font-size:10px;margin-left:7px}.summary{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #30223e;padding:12px 0;color:var(--muted)}.summary b{color:white}.paymethods{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paymethod{padding:13px;border:1px solid #49335f;border-radius:12px;background:#120c1b;color:white;cursor:pointer;text-align:left}.paymethod.active{border-color:var(--gold);background:#2b1d2b}.paymethod small{display:block;color:var(--muted);font-size:11px}.primary{width:100%;margin-top:16px;padding:15px}.notice{border:1px solid #755728;background:#241b10;color:#e9d3a0;padding:12px;border-radius:12px;font-size:11px;margin-top:14px}.status{color:var(--gold);font-weight:800}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}.step{border:1px solid var(--line);border-radius:16px;padding:17px;background:#130e20}.step i{font-style:normal;color:var(--gold);font-size:22px}.step b{display:block;margin:7px 0}.step p{margin:0;color:var(--muted);font-size:12px}.footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;color:#8e819e;font-size:12px}.modal{position:fixed;inset:0;z-index:50;background:#000b;display:none;place-items:center;padding:18px}.modal.show{display:grid}.modalbox{width:min(480px,100%);background:#160f21;border:1px solid #62417d;border-radius:20px;padding:22px}.modalbox h3{margin-top:0}.close{float:right;border:0;background:transparent;color:white;font-size:22px;cursor:pointer}.hidden{display:none!important}
 @media(max-width:850px){.games{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.hero{padding:40px 25px}}
 @media(max-width:560px){.nav{padding:12px 15px}.navlinks{display:none}main{padding:18px 14px 50px}.hero{padding:34px 20px}.games{grid-template-columns:repeat(2,1fr);gap:10px}.game-art{height:82px}.panel{padding:17px}.how{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+
+/* ZAHS STORE neon storefront refresh */
+:root{--purple:#b629ff;--violet:#7600d8;--gold:#ffe15c;--line:#48205f}
+body{background:radial-gradient(ellipse at 50% -10%,#40105e 0,transparent 42%),linear-gradient(145deg,#08040f,#10051a 58%,#07040c)}
+.topbar{background:#08040fee;border-bottom:1px solid #7624a0;box-shadow:0 5px 30px #a000ff22}
+.nav{max-width:1440px;padding:13px 24px}
+.logo{font-size:25px;text-shadow:0 0 18px #c33cff66}.logo b{color:#ffe15c;text-shadow:0 0 16px #ffb52e}.logo span{color:#e3a1ff}
+.navlinks{gap:30px;font-size:14px;font-weight:750;color:#eee0f7}
+.nav-cta,.primary{background:linear-gradient(100deg,#7600ce,#c000ff 55%,#f6bd36);color:#fff;text-shadow:0 1px 2px #4a075f;box-shadow:0 0 22px #bd00ff66;border:1px solid #efb6ff}
+main{max-width:1440px;padding:22px 24px 65px}
+.hero{min-height:235px;padding:42px;background:linear-gradient(105deg,#180826,#26083d 54%,#10071a);border:1px solid #b52aff;border-radius:22px;box-shadow:0 0 28px #a000ff25,inset 0 0 35px #9c00ff12}
+.hero:after{content:"◆";font-size:270px;color:#c43cff18;right:8%;top:-28px}
+.eyebrow{color:#ffe15c}.hero h1{font-size:clamp(34px,5vw,58px)}.hero h1 span{background:linear-gradient(90deg,#fff,#df9cff,#ffe15c);-webkit-background-clip:text;background-clip:text}
+.hero p{color:#d6c2e4}.trust span:before{color:#ffe15c}
+.section-head{margin:30px 0 14px}.section-head h2{font-size:23px}
+.games{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.game{border:1px solid #55216e;border-radius:15px;background:linear-gradient(155deg,#1d0c2b,#0d0714);padding:10px;box-shadow:inset 0 0 20px #9e00ff0a}
+.game:hover,.game.active{border-color:#e44aff;box-shadow:0 0 18px #b000ff55, inset 0 0 16px #a000ff18}
+.game-art{height:85px;border-radius:10px;position:relative;overflow:hidden;font-size:30px;color:white;text-shadow:0 2px 8px #000;letter-spacing:-1px;border:1px solid #ffffff18}
+.game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 35%,#ffffff20 50%,transparent 65%);pointer-events:none}
+.game:nth-child(1) .game-art{background:radial-gradient(circle at 75% 30%,#a62aff,#33104e 58%,#100719)}
+.game:nth-child(2) .game-art{background:radial-gradient(circle at 75% 30%,#f0a43a,#54231f 58%,#160b18)}
+.game:nth-child(3) .game-art{background:radial-gradient(circle at 75% 30%,#8ba8a0,#35433b 58%,#111719)}
+.game:nth-child(4) .game-art{background:radial-gradient(circle at 75% 30%,#6ecaff,#233a62 58%,#101522)}
+.game:nth-child(5) .game-art{background:radial-gradient(circle at 75% 30%,#ff557c,#542039 58%,#180c19)}
+.game strong{font-size:14px}.game small{font-size:10px}
+.layout{grid-template-columns:minmax(0,1.45fr) minmax(310px,.75fr);gap:16px}
+.panel{border:1px solid #592071;border-radius:18px;background:linear-gradient(160deg,#180d24,#0c0712);box-shadow:0 12px 36px #0005}
+.panel h3{font-size:20px}
+.packages{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pack{position:relative;overflow:hidden;min-height:138px;padding:15px 12px 12px;border:1px solid #8a37a8;border-radius:14px;background:radial-gradient(ellipse at 75% 65%,#6b22a0 0,transparent 48%),linear-gradient(145deg,#251039,#100818 70%);box-shadow:inset 0 0 18px #bd35ff13}
+.pack:after{content:"💎";position:absolute;right:12px;bottom:31px;font-size:37px;filter:drop-shadow(0 0 9px #37baff);opacity:.95}
+.pack b{font-size:20px;position:relative;z-index:1;text-shadow:0 2px 5px #000}
+.pack small{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(90deg,#4c0875,#a900e8,#4c0875);border-top:1px solid #f2c6ff;color:#ffe45e;font-weight:900;font-size:15px;text-align:center}
+.pack.selected{border:2px solid #ffe15c;background:radial-gradient(ellipse at 75% 65%,#8e35c3 0,transparent 48%),linear-gradient(145deg,#321347,#16091e);box-shadow:0 0 16px #e5aaff55}
+.paymethods{grid-template-columns:1fr}
+.paymethod{border-color:#51216b;background:#11091a}
+.paymethod.active{border-color:#edbaff;background:linear-gradient(100deg,#4c0875,#a900e8);box-shadow:0 0 14px #a900ff44}
+.primary{font-size:16px;letter-spacing:.3px}
+.notice{border-color:#765b28;background:#21180c;color:#e9d3a0}
+.step{border-color:#55216e;background:#160c21}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.games{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){main{padding:16px 12px 45px}.games{grid-template-columns:repeat(2,1fr)}.packages{grid-template-columns:repeat(2,minmax(0,1fr))}.pack{min-height:126px}.hero{padding:30px 20px}.nav{padding:11px 14px}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><nav class="nav"><a class="logo" href="#"><b>✦</b> ZAHS <span>STORE</span></a><div class="navlinks"><a href="#games">Game</a><a href="#topup">Top Up</a><a href="#cara">Cara Pembelian</a></div><a class="nav-cta" href="#topup">MULA TOP UP</a></nav></header>
 <main>
-<section class="hero"><div class="eyebrow">✦ PREMIUM GAME TOP-UP PLATFORM</div><h1>LEVEL UP YOUR<br><span>GAME EXPERIENCE.</span></h1><p>Top up game kegemaran anda dengan pengalaman pembelian yang mudah. Pilih game, pilih pakej dan ikut arahan pembayaran.</p><div class="hero-actions"><a class="nav-cta" href="#games">PILIH GAME SEKARANG</a><a class="ghost" href="#cara">CARA PEMBELIAN</a></div><div class="trust"><span>Mesra telefon</span><span>Harga dipaparkan sebelum bayar</span><span>Sokongan pelanggan</span></div></section>
-<section id="games"><div class="section-head"><div><h2>Pilih Game Anda</h2><p>Pilih permainan untuk melihat pilihan top-up.</p></div></div><div class="games" id="gameList"></div></section>
+<section class="hero"><div class="eyebrow">✦ PREMIUM GAME TOP-UP PLATFORM</div><h1>TOP UP GAME<br><span>MUDAH & PANTAS.</span></h1><p>Pilih game kegemaran anda. Setiap game mempunyai identiti logo tersendiri, manakala kad jumlah diamond dipaparkan bersih tanpa logo game.</p><div class="hero-actions"><a class="nav-cta" href="#games">PILIH GAME SEKARANG</a><a class="ghost" href="#cara">CARA PEMBELIAN</a></div><div class="trust"><span>Mesra telefon</span><span>Harga dipaparkan sebelum bayar</span><span>Sokongan pelanggan</span></div></section>
+<section id="games"><div class="section-head"><div><h2>Pilih Game Anda</h2><p>Pilih game — logo setiap permainan dipaparkan pada kad game sahaja.</p></div></div><div class="games" id="gameList"></div></section>
 <section id="topup"><div class="section-head"><div><h2>Maklumat Top-Up</h2><p>Pastikan ID pemain betul sebelum membuat pesanan.</p></div></div>
 <div class="layout"><div class="panel"><h3 id="selectedGameTitle">Free Fire Diamonds</h3><p class="sub" id="gameDescription">Masukkan Player ID anda dan pilih pakej.</p>
 <div class="field"><label for="playerId" id="playerLabel">Player ID / UID</label><input id="playerId" placeholder="Masukkan Player ID" autocomplete="off"><div class="hint" id="playerHint">Semak UID dalam profil permainan anda.</div></div>
