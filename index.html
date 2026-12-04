@@ -59,6 +59,16 @@ main{max-width:1440px;padding:22px 24px 65px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.games{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){main{padding:16px 12px 45px}.games{grid-template-columns:repeat(2,1fr)}.packages{grid-template-columns:repeat(2,minmax(0,1fr))}.pack{min-height:126px}.hero{padding:30px 20px}.nav{padding:11px 14px}}
 
+
+/* Game-specific wordmark treatment: logos stay on game cards, never on diamond quantities */
+.game-art{font-size:clamp(13px,1.35vw,20px);font-weight:1000;letter-spacing:-.7px;text-align:center;padding:8px;line-height:1.05;text-transform:uppercase}
+.game:nth-child(1) .game-art{font-style:italic;color:#fff;text-shadow:2px 2px #df2929,0 0 12px #c44aff}
+.game:nth-child(2) .game-art{font-size:clamp(11px,1.1vw,16px);color:#ffe0a2;text-shadow:0 2px 8px #f39a28}
+.game:nth-child(3) .game-art{color:#ffd32a;text-shadow:0 2px 8px #ffb000}
+.game:nth-child(4) .game-art{color:#fff;text-shadow:0 2px 8px #55bfff}
+.game:nth-child(5) .game-art{color:#ff668b;text-shadow:0 2px 8px #ff315f;font-style:italic}
+.pack:after{content:"💎";font-family:system-ui}
+
 </style>
 </head>
 <body>
@@ -82,11 +92,11 @@ main{max-width:1440px;padding:22px 24px 65px}
 <script>
 const API_BASE='https://zahs-store-api.zahssolo.workers.dev';
 const games=[
-{id:'freefire',name:'Free Fire',label:'Diamonds',icon:'FF',status:'Semakan supplier',idLabel:'Player ID / UID',hint:'Masukkan UID Free Fire (8–12 digit).',server:false,packages:[['100 Diamonds','RM 3.00','ff-100'],['310 Diamonds','RM 9.00','ff-310'],['520 Diamonds','RM 15.00','ff-520'],['1,060 Diamonds','RM 30.00','ff-1060'],['2,180 Diamonds','RM 60.00','ff-2180'],['5,600 Diamonds','RM 150.00','ff-5600']]},
-{id:'mlbb',name:'Mobile Legends',label:'Diamonds',icon:'ML',status:'Supplier belum disahkan',idLabel:'User ID',hint:'Masukkan User ID Mobile Legends.',server:true,packages:[['86 Diamonds','Harga akan disahkan','ml-86'],['172 Diamonds','Harga akan disahkan','ml-172'],['257 Diamonds','Harga akan disahkan','ml-257'],['706 Diamonds','Harga akan disahkan','ml-706']]},
-{id:'pubgm',name:'PUBG Mobile',label:'UC',icon:'PUBG',status:'Supplier belum disahkan',idLabel:'Player ID',hint:'Masukkan Character ID PUBG Mobile.',server:false,packages:[['60 UC','Harga akan disahkan','pubg-60'],['325 UC','Harga akan disahkan','pubg-325'],['660 UC','Harga akan disahkan','pubg-660'],['1,800 UC','Harga akan disahkan','pubg-1800']]},
-{id:'roblox',name:'Roblox',label:'Robux',icon:'R',status:'Supplier belum disahkan',idLabel:'Username Roblox',hint:'Semak username anda dengan teliti.',server:false,packages:[['80 Robux','Harga akan disahkan','rbx-80'],['400 Robux','Harga akan disahkan','rbx-400'],['800 Robux','Harga akan disahkan','rbx-800']]},
-{id:'valorant',name:'Valorant',label:'Points',icon:'V',status:'Supplier belum disahkan',idLabel:'Riot ID',hint:'Masukkan Riot ID termasuk #tag.',server:false,packages:[['475 VP','Harga akan disahkan','val-475'],['1,000 VP','Harga akan disahkan','val-1000'],['2,050 VP','Harga akan disahkan','val-2050']]}
+{id:'freefire',name:'Free Fire',label:'Diamonds',icon:'FREE FIRE',status:'Semakan supplier',idLabel:'Player ID / UID',hint:'Masukkan UID Free Fire (8–12 digit).',server:false,packages:[['100 Diamonds','RM 3.00','ff-100'],['310 Diamonds','RM 9.00','ff-310'],['520 Diamonds','RM 15.00','ff-520'],['1,060 Diamonds','RM 30.00','ff-1060'],['2,180 Diamonds','RM 60.00','ff-2180'],['5,600 Diamonds','RM 150.00','ff-5600']]},
+{id:'mlbb',name:'Mobile Legends',label:'Diamonds',icon:'MOBILE LEGENDS',status:'Supplier belum disahkan',idLabel:'User ID',hint:'Masukkan User ID Mobile Legends.',server:true,packages:[['86 Diamonds','Harga akan disahkan','ml-86'],['172 Diamonds','Harga akan disahkan','ml-172'],['257 Diamonds','Harga akan disahkan','ml-257'],['706 Diamonds','Harga akan disahkan','ml-706']]},
+{id:'pubgm',name:'PUBG Mobile',label:'UC',icon:'PUBG MOBILE',status:'Supplier belum disahkan',idLabel:'Player ID',hint:'Masukkan Character ID PUBG Mobile.',server:false,packages:[['60 UC','Harga akan disahkan','pubg-60'],['325 UC','Harga akan disahkan','pubg-325'],['660 UC','Harga akan disahkan','pubg-660'],['1,800 UC','Harga akan disahkan','pubg-1800']]},
+{id:'roblox',name:'Roblox',label:'Robux',icon:'ROBLOX',status:'Supplier belum disahkan',idLabel:'Username Roblox',hint:'Semak username anda dengan teliti.',server:false,packages:[['80 Robux','Harga akan disahkan','rbx-80'],['400 Robux','Harga akan disahkan','rbx-400'],['800 Robux','Harga akan disahkan','rbx-800']]},
+{id:'valorant',name:'Valorant',label:'Points',icon:'VALORANT',status:'Supplier belum disahkan',idLabel:'Riot ID',hint:'Masukkan Riot ID termasuk #tag.',server:false,packages:[['475 VP','Harga akan disahkan','val-475'],['1,000 VP','Harga akan disahkan','val-1000'],['2,050 VP','Harga akan disahkan','val-2050']]}
 ];
 let currentGame=games[0],selectedPackage=null,paymentMethod='wallet';
 const money=s=>s.startsWith('RM')?s:'—';
