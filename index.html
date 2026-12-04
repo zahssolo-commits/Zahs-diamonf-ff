@@ -92,6 +92,53 @@ main{max-width:1440px;padding:22px 24px 65px}
 @media(max-width:850px){#topup .layout{grid-template-columns:1fr}#topup .layout>.panel:first-child .packages{grid-template-columns:repeat(3,minmax(0,1fr))}#topup .layout>.panel:last-child{position:static}}
 @media(max-width:560px){#topup .layout>.panel:first-child .packages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* ZAHS STORE — premium gaming visual upgrade */
+:root{--bg:#07040d;--panel:#10091b;--panel2:#1a0d2a;--purple:#c12cff;--violet:#7800d8;--gold:#ffe45e;--text:#fffaff;--muted:#b8a8c9;--line:#51216d}
+body{background:radial-gradient(ellipse at 50% -12%,#511078 0,transparent 42%),radial-gradient(ellipse at 100% 45%,#210b36 0,transparent 35%),#07040d}
+.topbar{background:linear-gradient(90deg,#08040ef5,#160822f2,#08040ef5);border-bottom:1px solid #a82bff;box-shadow:0 5px 30px #a000ff25}
+.logo{font-size:27px;letter-spacing:2px;text-shadow:0 0 18px #c83cff99}
+.navlinks a{font-weight:800;letter-spacing:.3px}
+main{max-width:1460px}
+.hero{min-height:310px;display:flex;flex-direction:column;justify-content:center;padding:48px 48px;background:linear-gradient(105deg,#160722 0%,#28083e 47%,#10071b 100%);border:1px solid #bd35ff;box-shadow:0 0 35px #9e00ff32,inset 0 0 55px #9e00ff19}
+.hero:before{content:"";position:absolute;right:7%;top:12%;width:310px;height:230px;border-radius:45% 55% 35% 65%;background:radial-gradient(circle at 50% 50%,#b329ff99 0,#6e1bb366 35%,transparent 70%);filter:blur(10px);transform:rotate(-18deg)}
+.hero:after{content:"💎";position:absolute;right:13%;top:14%;font-size:155px;filter:drop-shadow(0 0 24px #32caff) drop-shadow(0 0 30px #b629ff);transform:rotate(-12deg)}
+.hero h1{position:relative;z-index:1;text-shadow:0 4px 25px #0008}
+.hero p,.hero-actions,.trust,.eyebrow{position:relative;z-index:1}
+.hero p{max-width:560px;font-size:15px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px}
+.hero .eyebrow:before{content:"";width:28px;height:2px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hero-actions .nav-cta{border-radius:12px}
+.section-head h2{font-size:26px;text-shadow:0 0 15px #bd35ff35}
+.games{gap:14px}
+.game{position:relative;overflow:hidden;border:1px solid #54216d;border-radius:18px;background:linear-gradient(155deg,#1c0d2d,#0a0611);padding:11px;box-shadow:inset 0 0 25px #a000ff0c;transition:transform .22s,border-color .22s,box-shadow .22s}
+.game:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff0d 48%,transparent 70%);pointer-events:none}
+.game:hover{transform:translateY(-5px) scale(1.01);border-color:#efb7ff;box-shadow:0 12px 30px #a000ff33}
+.game.active{border:1px solid #ffe45e;outline:1px solid #bf39ff;box-shadow:0 0 0 2px #b62aff33,0 0 25px #a000ff55}
+.game-art{height:104px;border-radius:13px;border:1px solid #ffffff2b;box-shadow:inset 0 0 25px #fff1,0 8px 20px #0005;font-size:clamp(13px,1.5vw,20px);letter-spacing:.2px}
+.game:nth-child(1) .game-art{background:radial-gradient(circle at 78% 20%,#e85bff,#6d1bb0 35%,#1a082b 78%);color:#fff;text-shadow:2px 2px #d22b37,0 0 14px #fff}
+.game:nth-child(2) .game-art{background:radial-gradient(circle at 78% 20%,#ffcf74,#9a4d20 36%,#28101e 78%);color:#fff1cb;text-shadow:0 2px 10px #ff9c32}
+.game:nth-child(3) .game-art{background:radial-gradient(circle at 78% 20%,#b8d4c5,#566d65 35%,#111b1a 78%);color:#ffe05a;text-shadow:0 2px 10px #000}
+.game:nth-child(4) .game-art{background:radial-gradient(circle at 78% 20%,#8ddaff,#326ba1 35%,#10172b 78%);color:#fff;text-shadow:0 2px 10px #173d82}
+.game:nth-child(5) .game-art{background:radial-gradient(circle at 78% 20%,#ff9bb7,#a32b62 35%,#210b23 78%);color:#fff;text-shadow:0 2px 10px #ff315f}
+.game strong{font-size:15px;font-weight:900;margin-top:12px}
+.game small{font-size:11px}
+.panel{border-color:#592174;box-shadow:0 14px 40px #0006,inset 0 0 25px #a000ff0a}
+#topup .layout>.panel:first-child{box-shadow:0 15px 40px #0004}
+#topup .layout>.panel:first-child .pack{transition:transform .18s,box-shadow .18s}
+#topup .layout>.panel:first-child .pack:hover{transform:translateY(-3px);box-shadow:0 8px 20px #b829ff25}
+#topup .layout>.panel:first-child .pack:before{font-size:22px;filter:drop-shadow(0 0 7px #2abaff)}
+#topup .layout>.panel:first-child .pack b{font-size:15px;font-weight:700}
+#topup .layout>.panel:first-child .pack small{font-weight:900}
+#topup .layout>.panel:last-child{border-color:#8c36b1;background:linear-gradient(155deg,#1b0d29,#0c0712)}
+#topup .layout>.panel:last-child .primary{background:linear-gradient(100deg,#7700d6,#c000ff 55%,#f3bf42);box-shadow:0 0 24px #b000ff66}
+.paymethod.active{box-shadow:0 0 18px #b000ff55}
+.primary{transition:transform .2s,filter .2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.step{border-radius:18px;box-shadow:inset 0 0 20px #a000ff0a}
+.footer{background:#08040d}
+@media(max-width:850px){.hero{min-height:270px}.hero:after{right:2%;font-size:110px;opacity:.7}}
+@media(max-width:560px){.hero{min-height:260px;padding:28px 20px}.hero:after{font-size:80px;right:4%;top:8%;opacity:.55}.hero h1{font-size:36px}.game-art{height:85px}}
+
 </style>
 </head>
 <body>
